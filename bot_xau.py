@@ -123,7 +123,7 @@ def jalankan_analisa():
     PLAN ENTRY: (Isi Entry, SL, dan TP minimal RR 1:3 jika VALID. Jika WAIT, tulis syarat konfirmasi M5/M15 yang ditunggu)
     """
 
-    response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    response = client.models.generate_content(model="gemini-3.0-flash", contents=prompt)
     hasil = response.text.strip()
     print(hasil)
 
