@@ -15,6 +15,29 @@ def kirim_telegram(pesan):
     res = requests.post(url, json={"chat_id": TELEGRAM_CHAT_ID, "text": pesan}, timeout=15)
     res.raise_for_status()
 
+def panggil_gemini(prompt):
+    kandidat = ["gemini-3-flash-preview", "gemini-3.0-flash", "gemini-2.5-flash"]
+    for nama_model in kandidat:
+        try:
+            res = client.models.generate_content(model=nama_model, contents=prompt)
+            return res.text.strip()
+        except Exception as e:
+            if "404" in str(e) or "NOT_FOUND" in str(e):
+                continue
+            raise e
+
+    for m in client.models.list():
+        nama = getattr(m, "name", "")
+        aksi = getattr(m, "supported_actions", None) or []
+        if "flash" in nama.lower() and (not aksi or "generateContent" in aksi):
+            if not any(x in nama.lower() for x in ["image", "tts", "audio", "embedding"]):
+                try:
+                    res = client.models.generate_content(model=nama, contents=prompt)
+                    return res.text.strip()
+                except Exception:
+                    continue
+    raise RuntimeError("Tidak ditemukan model Gemini Flash yang aktif pada API key ini.")
+
 def ambil_data_gold():
     for simbol in ["GC=F", "XAUUSD=X"]:
         ticker = yf.Ticker(simbol)
@@ -120,11 +143,10 @@ def jalankan_analisa():
     ZONA H1: (Premium / Discount + arah bias H1)
     SETUP M15: (Ringkas kondisi liquidity sweep & FVG/OB M15 dalam 1-2 kalimat)
     KONFIRMASI M5: (Jelaskan apakah sudah ada CHoCH/BOS/FVG di M5 atau masih menunggu dalam 1-2 kalimat)
-    PLAN ENTRY: (Isi Entry, SL, dan TP minimal RR 1:3 jika VALID. Jika WAIT, tulis syarat konfirmasi M5/M15 yang ditunggu)
+    PLAN ENTRY: (Isi Entry, SL, dan TP minimal RR 1:3 jika VALID. Jika WAIT, tulis area harga yang ditunggu)
     """
 
-    response = client.models.generate_content(model="gemini-3.0-flash", contents=prompt)
-    hasil = response.text.strip()
+    hasil = panggil_gemini(prompt)
     print(hasil)
 
     if TES_MANUAL or "VALID BUY" in hasil.upper() or "VALID SELL" in hasil.upper():
