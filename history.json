@@ -1,22 +1,46 @@
-[
-  {
-    "time": "30 Nov 2026 14:20",
-    "direction": "BUY",
-    "entry": 3658.5,
-    "sl": 3647.0,
-    "tp": 3680.0,
-    "status": "LOSS",
-    "reason": "Memasuki pasar langsung di spot 3666.17 terlalu berisiko karena terbentur M15 Bearish FVG. Keputusan BUY LIMIT diambil pada area retracement",
-    "result_note": "Kena SL 3647.0 (Low menyentuh 3640.73)"
-  },
-  {
-    "time": "30 Nov 2026 17:45",
-    "direction": "BUY",
-    "entry": 3652.0,
-    "sl": 3645.0,
-    "tp": 3672.0,
-    "status": "LOSS",
-    "reason": "Mengacu pada memori evaluasi untuk menghindari kejar harga (FOMO), kita mengambil posisi BUY pada area retracement/limit di dalam zona deman",
-    "result_note": "Kena SL 3645.0 (Low menyentuh 3640.73)"
-  }
-]
+{
+  "signals": [
+    {
+      "time": "30 Nov 2026 14:20",
+      "direction": "BUY",
+      "entry": 3658.5,
+      "sl": 3647.0,
+      "tp": 3680.0,
+      "status": "LOSS",
+      "reason": "Memasuki pasar langsung di spot 3666.17 terlalu berisiko karena terbentur M15 Bearish FVG. Keputusan BUY LIMIT diambil pada area retracement",
+      "result_note": "Kena SL 3647.0 (Low menyentuh 3640.73)"
+    },
+    {
+      "time": "30 Nov 2026 17:45",
+      "direction": "BUY",
+      "entry": 3652.0,
+      "sl": 3645.0,
+      "tp": 3672.0,
+      "status": "LOSS",
+      "reason": "Mengacu pada memori evaluasi untuk menghindari kejar harga (FOMO), kita mengambil posisi BUY pada area retracement/limit di dalam zona deman",
+      "result_note": "Kena SL 3645.0 (Low menyentuh 3640.73)"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 04:57",
+      "message_id": 91,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3628.0,
+      "entry2": 3625.5,
+      "sl": 3621.5,
+      "tp1": 3633.0,
+      "tp2": 3638.0,
+      "tp3": 3645.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur karena kondisi sesi rollover dan pastikan langsung geser SL ke BEP begitu TP1 tercapai. Patuhi manajemen risiko demi men"
+    }
+  ],
+  "meta": {}
+}
