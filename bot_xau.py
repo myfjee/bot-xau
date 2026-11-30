@@ -6,11 +6,10 @@ import yfinance as yf
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# Ambil API Key dari GitHub Secrets (mendukung beberapa variasi nama variabel)
-TWELVE_DATA_KEY = os.getenv("TWELVE_DATA_API_KEY") or os.getenv("TWELVEDATA_API_KEY")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("TELEGRAM_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+TWELVE_DATA_KEY = (os.getenv("TWELVE_DATA_API_KEY") or os.getenv("TWELVEDATA_API_KEY") or "").strip()
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+TELEGRAM_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
+TELEGRAM_CHAT_ID = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
 
 TIMEFRAMES = [
     {"label": "D1", "td_interval": "1day", "yf_interval": "1d", "yf_period": "60d", "limit": 30},
@@ -18,6 +17,12 @@ TIMEFRAMES = [
     {"label": "H1", "td_interval": "1h", "yf_interval": "1h", "yf_period": "10d", "limit": 35},
     {"label": "M15", "td_interval": "15min", "yf_interval": "15m", "yf_period": "5d", "limit": 35},
     {"label": "M5", "td_interval": "5min", "yf_interval": "5m", "yf_period": "2d", "limit": 35},
+]
+
+GEMINI_MODELS = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
 ]
 
 
@@ -100,7 +105,7 @@ def get_market_data():
         swing_high = round(float(df["High"].max()), 2)
         swing_low = round(float(df["Low"].min()), 2)
 
-        recent_bars = df.tail(20)
+        recent_bars = df.tail(18)
         lines = []
         for _, row in recent_bars.iterrows():
             lines.append(
@@ -114,7 +119,7 @@ def get_market_data():
             + "\n"
         )
         market_summary.append(block)
-        time.sleep(0.8)
+        time.sleep(1.2)
 
     if current_price is None:
         current_price = 0.0
@@ -130,32 +135,32 @@ def analyze_with_gemini(market_text: str, current_price: float, wib_now: str) ->
 Kamu adalah analis institusional Smart Money Concepts (SMC) khusus XAUUSD (Gold).
 Waktu analisa: {wib_now} WIB | Harga Spot saat ini: {current_price}
 
-Berikut adalah data candlestick OHLC terbaru untuk 5 timeframe (D1, H4, H1, M15, M5):
+Berikut data candlestick OHLC terbaru untuk 5 timeframe (D1, H4, H1, M15, M5):
 {market_text}
 
 TUGAS WAJIB:
 Analisa struktur market dan tentukan ARAH MARKET serta POI PENTING (Order Block, Fair Value Gap / Imbalance, atau Liquidity Pool) secara spesifik dengan angka harga presisi untuk SETIAP timeframe (D1, H4, H1, M15, dan M5).
 
-Gunakan format output persis seperti kerangka di bawah ini (jangan gunakan simbol markdown rumit seperti tabel, backtick, atau tag HTML, cukup teks rapi dan emoji agar terbaca jelas di Telegram):
+Gunakan format output persis seperti kerangka di bawah ini (jangan pakai tabel, backtick, atau tag HTML, cukup teks rapi dan emoji agar terbaca jelas di Telegram):
 
 📊 XAUUSD SMC MULTI-TF (D1 - M5)
 🕒 {wib_now} WIB | 💰 Harga: {current_price}
 
 1️⃣ ANALISA PER TIMEFRAME:
 • D1: [BULLISH / BEARISH / SIDEWAYS] - [Alasan struktur singkat: BOS/CHoCH/HH-HL/LH-LL]
-  🎯 POI D1: [Sebutkan Supply/Demand/OB/FVG + rentang harga presisi]
+  🎯 POI D1: [Supply/Demand/OB/FVG + rentang harga presisi]
 
 • H4: [BULLISH / BEARISH / SIDEWAYS] - [Alasan struktur singkat]
-  🎯 POI H4: [Sebutkan Supply/Demand/OB/FVG + rentang harga presisi]
+  🎯 POI H4: [Supply/Demand/OB/FVG + rentang harga presisi]
 
 • H1: [BULLISH / BEARISH / SIDEWAYS] - [Alasan struktur singkat]
-  🎯 POI H1: [Sebutkan Supply/Demand/OB/FVG + rentang harga presisi]
+  🎯 POI H1: [Supply/Demand/OB/FVG + rentang harga presisi]
 
 • M15: [BULLISH / BEARISH / SIDEWAYS] - [Alasan struktur singkat]
-  🎯 POI M15: [Sebutkan Supply/Demand/OB/FVG + rentang harga presisi]
+  🎯 POI M15: [Supply/Demand/OB/FVG + rentang harga presisi]
 
 • M5: [BULLISH / BEARISH / SIDEWAYS] - [Alasan struktur singkat]
-  🎯 POI M5: [Sebutkan Supply/Demand/OB/FVG + rentang harga presisi]
+  🎯 POI M5: [Supply/Demand/OB/FVG + rentang harga presisi]
 
 2️⃣ KESIMPULAN & RENCANA EKSEKUSI:
 📌 Status Sinyal: [BUY / SELL / WAIT]
@@ -165,17 +170,29 @@ Gunakan format output persis seperti kerangka di bawah ini (jangan gunakan simbo
 💡 Catatan Konfluensi: [2-3 kalimat ringkas menjelaskan penyelarasan HTF (D1/H4) ke LTF (M15/M5) dan skenario validasi]
 """
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2},
     }
 
-    try:
-        res = requests.post(url, json=payload, timeout=30).json()
-        return res["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception as e:
-        return f"Gagal memproses analisa Gemini: {e}"
+    last_error = "Unknown error"
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+        for attempt in range(2):
+            try:
+                resp = requests.post(url, json=payload, timeout=45)
+                res = resp.json()
+                if "candidates" in res and res["candidates"]:
+                    parts = res["candidates"][0].get("content", {}).get("parts", [])
+                    if parts and "text" in parts[0]:
+                        return parts[0]["text"].strip()
+                err_info = res.get("error", {})
+                last_error = f"[{model}] {err_info.get('code', resp.status_code)}: {err_info.get('message', str(res)[:200])}"
+            except Exception as e:
+                last_error = f"[{model}] {e}"
+            time.sleep(3)
+
+    return f"Gagal memproses analisa Gemini: {last_error}"
 
 
 def send_telegram(message: str):
@@ -184,11 +201,13 @@ def send_telegram(message: str):
         return
 
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    # Potong pesan jika melebihi batas 4096 karakter Telegram
     for i in range(0, len(message), 4000):
         chunk = message[i : i + 4000]
         payload = {"chat_id": TELEGRAM_CHAT_ID, "text": chunk}
-        requests.post(url, json=payload, timeout=15)
+        try:
+            requests.post(url, json=payload, timeout=15)
+        except Exception as e:
+            print(f"Gagal kirim Telegram: {e}")
 
 
 if __name__ == "__main__":
