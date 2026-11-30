@@ -24,7 +24,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 04:57",
       "message_id": 91,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3628.0,
@@ -38,8 +38,31 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 62,
-      "reason": "Gunakan lot terukur karena kondisi sesi rollover dan pastikan langsung geser SL ke BEP begitu TP1 tercapai. Patuhi manajemen risiko demi men"
+      "pips": 31,
+      "reason": "Gunakan lot terukur karena kondisi sesi rollover dan pastikan langsung geser SL ke BEP begitu TP1 tercapai. Patuhi manajemen risiko demi men",
+      "closed_at": "01 Dec 2026 06:45",
+      "result_note": "TP1 + BEP (+31 pips)"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 06:45",
+      "message_id": 103,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3626.5,
+      "entry2": 3624.0,
+      "sl": 3621.5,
+      "tp1": 3631.5,
+      "tp2": 3636.5,
+      "tp3": 3642.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur mengingat volatilitas sesi rollover dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi mana"
     }
   ],
   "meta": {
