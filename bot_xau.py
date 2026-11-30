@@ -217,8 +217,7 @@ def jalankan_analisa():
     hasil = panggil_gemini(prompt)
     print(hasil)
 
-    if TES_MANUAL or "VALID BUY" in hasil.upper() or "VALID SELL" in hasil.upper():
-        kirim_telegram(f"🟡 XAUUSD SPOT SMC RADAR\n\n{hasil}")
+    kirim_telegram(f"🟡 XAUUSD SPOT SMC RADAR\n\n{hasil}")
 
 if __name__ == "__main__":
     jalankan_analisa()
