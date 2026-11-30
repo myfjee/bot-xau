@@ -42,5 +42,8 @@
       "reason": "Gunakan lot terukur karena kondisi sesi rollover dan pastikan langsung geser SL ke BEP begitu TP1 tercapai. Patuhi manajemen risiko demi men"
     }
   ],
-  "meta": {}
+  "meta": {
+    "last_prealert_zone": "M15_Bullish FVG_3627.0",
+    "last_prealert_ts": 1796079652.80292
+  }
 }
