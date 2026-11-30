@@ -1,29 +1,44 @@
 name: XAUUSD SMC Bot 24/7
 
 on:
-  schedule:
-    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: write
 
 jobs:
-  analisa-market:
+  run-bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil kode
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Siapkan Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install library
-        run: pip install requests yfinance google-genai
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests pandas yfinance mplfinance matplotlib pillow
 
-      - name: Jalankan Bot SMC
+      - name: Run XAUUSD Institutional AI Bot
         env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
         run: python bot_xau.py
+
+      - name: Save Self-Learning Memory
+        run: |
+          if [ -f history.json ]; then
+            git config user.name "XAU-SMC-Bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add history.json
+            git diff --staged --quiet || git commit -m "chore: update AI self-learning memory"
+            git push
+          fi
