@@ -20,9 +20,9 @@ TIMEFRAMES = [
 ]
 
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
+    "gemini-3.8-flash",
+    "gemini-3.8-flash-lite",
+    "gemini-3.5-flash",
 ]
 
 
@@ -127,6 +127,21 @@ def get_market_data():
     return "\n".join(market_summary), current_price, data_source
 
 
+def discover_flash_models() -> list[str]:
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+        res = requests.get(url, timeout=15).json()
+        models = []
+        for m in res.get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "flash" in name.lower():
+                models.append(name)
+        return sorted(models, reverse=True)
+    except Exception:
+        return []
+
+
 def analyze_with_gemini(market_text: str, current_price: float, wib_now: str) -> str:
     if not GEMINI_API_KEY:
         return "Error: GEMINI_API_KEY belum terpasang di GitHub Secrets."
@@ -176,21 +191,39 @@ Gunakan format output persis seperti kerangka di bawah ini (jangan pakai tabel, 
     }
 
     last_error = "Unknown error"
-    for model in GEMINI_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        for attempt in range(2):
-            try:
-                resp = requests.post(url, json=payload, timeout=45)
-                res = resp.json()
-                if "candidates" in res and res["candidates"]:
-                    parts = res["candidates"][0].get("content", {}).get("parts", [])
-                    if parts and "text" in parts[0]:
-                        return parts[0]["text"].strip()
-                err_info = res.get("error", {})
-                last_error = f"[{model}] {err_info.get('code', resp.status_code)}: {err_info.get('message', str(res)[:200])}"
-            except Exception as e:
-                last_error = f"[{model}] {e}"
-            time.sleep(3)
+    tried = set()
+
+    def try_models(model_list: list[str]) -> str | None:
+        nonlocal last_error
+        for model in model_list:
+            if model in tried:
+                continue
+            tried.add(model)
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+            for _ in range(2):
+                try:
+                    resp = requests.post(url, json=payload, timeout=45)
+                    res = resp.json()
+                    if "candidates" in res and res["candidates"]:
+                        parts = res["candidates"][0].get("content", {}).get("parts", [])
+                        if parts and "text" in parts[0]:
+                            return parts[0]["text"].strip()
+                    err_info = res.get("error", {})
+                    last_error = f"[{model}] {err_info.get('code', resp.status_code)}: {err_info.get('message', str(res)[:200])}"
+                except Exception as e:
+                    last_error = f"[{model}] {e}"
+                time.sleep(2)
+        return None
+
+    result = try_models(GEMINI_MODELS)
+    if result:
+        return result
+
+    discovered = discover_flash_models()
+    if discovered:
+        result = try_models(discovered)
+        if result:
+            return result
 
     return f"Gagal memproses analisa Gemini: {last_error}"
 
