@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "time": "30 Nov 2026 14:20",
+    "direction": "BUY",
+    "entry": 3658.5,
+    "sl": 3647.0,
+    "tp": 3680.0,
+    "status": "OPEN",
+    "reason": "Memasuki pasar langsung di spot 3666.17 terlalu berisiko karena terbentur M15 Bearish FVG. Keputusan BUY LIMIT diambil pada area retracement"
+  }
+]
