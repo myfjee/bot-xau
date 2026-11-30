@@ -5,8 +5,9 @@
     "entry": 3658.5,
     "sl": 3647.0,
     "tp": 3680.0,
-    "status": "OPEN",
-    "reason": "Memasuki pasar langsung di spot 3666.17 terlalu berisiko karena terbentur M15 Bearish FVG. Keputusan BUY LIMIT diambil pada area retracement"
+    "status": "LOSS",
+    "reason": "Memasuki pasar langsung di spot 3666.17 terlalu berisiko karena terbentur M15 Bearish FVG. Keputusan BUY LIMIT diambil pada area retracement",
+    "result_note": "Kena SL 3647.0 (Low menyentuh 3640.73)"
   },
   {
     "time": "30 Nov 2026 17:45",
@@ -14,7 +15,8 @@
     "entry": 3652.0,
     "sl": 3645.0,
     "tp": 3672.0,
-    "status": "OPEN",
-    "reason": "Mengacu pada memori evaluasi untuk menghindari kejar harga (FOMO), kita mengambil posisi BUY pada area retracement/limit di dalam zona deman"
+    "status": "LOSS",
+    "reason": "Mengacu pada memori evaluasi untuk menghindari kejar harga (FOMO), kita mengambil posisi BUY pada area retracement/limit di dalam zona deman",
+    "result_note": "Kena SL 3645.0 (Low menyentuh 3640.73)"
   }
 ]
