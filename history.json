@@ -35,10 +35,10 @@
       "tp3": 3645.0,
       "entry1_filled": true,
       "entry2_filled": true,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
+      "pips": 62,
       "reason": "Gunakan lot terukur karena kondisi sesi rollover dan pastikan langsung geser SL ke BEP begitu TP1 tercapai. Patuhi manajemen risiko demi men"
     }
   ],
