@@ -19,10 +19,18 @@ try:
 except ImportError:
     CHART_ENABLED = False
 
+# ================= PENGATURAN VIP & MANAJEMEN RISIKO =================
+ACCOUNT_BALANCE = 500.0        # Modal akun dalam USD (ubah sesuai saldo kamu)
+RISK_PERCENT = 1.0             # Risiko maksimal per sinyal dalam % (misal 1.0 = 1%)
+MAX_SIGNALS_PER_DAY = 3        # Maksimal sinyal BUY/SELL per hari (anti-overtrade)
+COOLDOWN_MINUTES_AFTER_SL = 60 # Jeda menit setelah kena SL (anti-revenge trade)
+PREALERT_PIPS_RADIUS = 20      # Jarak pips dari POI untuk kirim Pre-Alert (20 pips = $2.00)
+
+# ================= API KEYS & SECRETS =================
 TWELVE_DATA_KEY = (os.getenv("TWELVE_DATA_API_KEY") or os.getenv("TWELVEDATA_API_KEY") or "").strip()
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
 TELEGRAM_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
-TELEGRAM_CHAT_ID = (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
+TELEGRAM_CHAT_ID = (os.getenv("TELEGRAM_CHAT_ID") or os.getenv("CHAT_ID") or "").strip()
 
 HISTORY_FILE = "history.json"
 CHART_FILE = "xau_chart.png"
@@ -42,6 +50,22 @@ GEMINI_MODELS = [
 ]
 
 
+def calc_pips(price_a: float, price_b: float) -> int:
+    return int(round(abs(price_a - price_b) * 10))
+
+
+def calc_lot_size(avg_entry: float, sl: float) -> tuple[float, float]:
+    sl_dollars = abs(avg_entry - sl)
+    if sl_dollars < 0.5:
+        sl_dollars = 2.0
+    risk_usd = ACCOUNT_BALANCE * (RISK_PERCENT / 100.0)
+    # Standar XAUUSD: 1.00 lot = $100 per $1.00 pergerakan harga
+    total_lot = max(0.01, round(risk_usd / (sl_dollars * 100.0), 2))
+    layer_lot = max(0.01, round(total_lot / 2.0, 2))
+    return total_lot, layer_lot
+
+
+# ================= DATA MARKET & INDIKATOR SMC =================
 def fetch_twelvedata(interval: str, limit: int) -> pd.DataFrame | None:
     if not TWELVE_DATA_KEY:
         return None
@@ -61,13 +85,7 @@ def fetch_twelvedata(interval: str, limit: int) -> pd.DataFrame | None:
         for col in ["open", "high", "low", "close"]:
             df[col] = df[col].astype(float)
         df.rename(
-            columns={
-                "datetime": "time",
-                "open": "Open",
-                "high": "High",
-                "low": "Low",
-                "close": "Close",
-            },
+            columns={"datetime": "time", "open": "Open", "high": "High", "low": "Low", "close": "Close"},
             inplace=True,
         )
         return df[["time", "Open", "High", "Low", "Close"]]
@@ -109,8 +127,12 @@ def get_dxy_context() -> str:
         last_close = float(dxy["Close"].iloc[-1])
         prev_close = float(dxy["Close"].iloc[-5]) if len(dxy) >= 5 else float(dxy["Close"].iloc[0])
         diff = last_close - prev_close
-        trend = "MENGUAT (Tekanan Bearish ke XAU)" if diff > 0.05 else ("MELEMAH (Dorongan Bullish ke XAU)" if diff < -0.05 else "SIDEWAYS")
-        return f"DXY Saat Ini: {last_close:.2f} ({diff:+.2f} dalam 4H) -> {trend}"
+        trend = (
+            "MENGUAT (Tekanan Bearish XAU)"
+            if diff > 0.05
+            else ("MELEMAH (Dorongan Bullish XAU)" if diff < -0.05 else "SIDEWAYS")
+        )
+        return f"DXY: {last_close:.2f} ({diff:+.2f} 4H) -> {trend}"
     except Exception:
         return "DXY: Data tidak tersedia"
 
@@ -118,13 +140,13 @@ def get_dxy_context() -> str:
 def get_session_context(dt_wib: datetime) -> str:
     hour = dt_wib.hour
     if 7 <= hour < 14:
-        return "Sesi Asia (Likuiditas rendah, rawan range & akumulasi)"
+        return "Sesi Asia (Akumulasi & pembentukan range likuiditas)"
     elif 14 <= hour < 19:
-        return "Sesi London (Ekspansi awal & potensi Judas Swing / Liquidity Sweep)"
+        return "Sesi London Killzone (Ekspansi awal & potensi Judas Swing)"
     elif 19 <= hour <= 23:
-        return "Sesi New York & Rilis Berita AS (Volatilitas tertinggi, waspadai fakeout & news spike)"
+        return "Sesi New York & Berita AS (Volatilitas tertinggi, waspadai sweep)"
     else:
-        return "Sesi Late NY / Rollover (Spread melebar, hindari entry agresif)"
+        return "Sesi Late NY / Rollover (Spread melebar, kurangi agresivitas)"
 
 
 def detect_fvg_zones(df: pd.DataFrame) -> list[dict]:
@@ -137,38 +159,28 @@ def detect_fvg_zones(df: pd.DataFrame) -> list[dict]:
         c2_high = float(df["High"].iloc[i])
         c2_low = float(df["Low"].iloc[i])
 
-        # Bullish FVG
         if c2_low > c0_high:
             zones.append({"type": "Bullish FVG", "start": i - 1, "low": c0_high, "high": c2_low})
-        # Bearish FVG
         elif c2_high < c0_low:
             zones.append({"type": "Bearish FVG", "start": i - 1, "low": c2_high, "high": c0_low})
     return zones[-3:]
 
 
 def generate_smc_chart(dfs: dict[str, pd.DataFrame], wib_now: str, current_price: float) -> str | None:
-    if not CHART_ENABLED:
-        return None
-    if "H1" not in dfs or "M15" not in dfs:
+    if not CHART_ENABLED or "H1" not in dfs or "M15" not in dfs:
         return None
 
     try:
         fig, axes = plt.subplots(1, 2, figsize=(15, 6.5), facecolor="#0d1117")
         fig.suptitle(
-            f"XAUUSD SMC INSTITUTIONAL RADAR | {wib_now} WIB | Spot: {current_price}",
+            f"XAUUSD VIP SMC RADAR | {wib_now} WIB | Spot: {current_price}",
             color="white",
             fontsize=13,
             fontweight="bold",
             y=0.97,
         )
 
-        mc = mpf.make_marketcolors(
-            up="#26a69a",
-            down="#ef5350",
-            edge="inherit",
-            wick="inherit",
-            volume="in",
-        )
+        mc = mpf.make_marketcolors(up="#26a69a", down="#ef5350", edge="inherit", wick="inherit", volume="in")
         s = mpf.make_mpf_style(
             marketcolors=mc,
             facecolor="#161b22",
@@ -187,7 +199,6 @@ def generate_smc_chart(dfs: dict[str, pd.DataFrame], wib_now: str, current_price
             mpf.plot(df_plot, type="candle", ax=ax, style=s, show_nontrading=False)
             ax.set_title(f"Timeframe {tf_label} (FVG & Liquidity Pools)", color="#58a6ff", fontsize=11, pad=8)
 
-            # Gambar garis Swing High & Swing Low Liquidity
             liq_high = float(df_plot["High"].max())
             liq_low = float(df_plot["Low"].min())
             ax.axhline(liq_high, color="#f85149", linestyle="--", linewidth=1, alpha=0.85)
@@ -196,9 +207,7 @@ def generate_smc_chart(dfs: dict[str, pd.DataFrame], wib_now: str, current_price
             ax.axhline(liq_low, color="#3fb950", linestyle="--", linewidth=1, alpha=0.85)
             ax.text(0.5, liq_low, f" SSL {liq_low:.2f}", color="#3fb950", fontsize=8, va="top")
 
-            # Gambar kotak FVG terakhir
-            fvgs = detect_fvg_zones(df_plot)
-            for z in fvgs:
+            for z in detect_fvg_zones(df_plot):
                 color = "#2ea043" if "Bullish" in z["type"] else "#da3633"
                 width = len(df_plot) - z["start"]
                 rect = patches.Rectangle(
@@ -229,112 +238,432 @@ def generate_smc_chart(dfs: dict[str, pd.DataFrame], wib_now: str, current_price
         return None
 
 
-# ================= SELF-LEARNING MEMORY =================
-def load_history() -> list[dict]:
+# ================= TELEGRAM MESSENGER & REPLY ENGINE =================
+def send_telegram_msg(text: str, reply_to_id: int | None = None, silent: bool = False) -> int | None:
+    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        raise RuntimeError("Secret Telegram kosong! Periksa TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID.")
+
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    first_msg_id = None
+
+    for i in range(0, len(text), 4000):
+        chunk = text[i : i + 4000]
+        payload = {
+            "chat_id": TELEGRAM_CHAT_ID,
+            "text": chunk,
+            "disable_notification": silent,
+        }
+        if reply_to_id and i == 0:
+            payload["reply_to_message_id"] = reply_to_id
+            payload["allow_sending_without_reply"] = True
+
+        resp = requests.post(url, json=payload, timeout=15)
+        if not resp.ok:
+            raise RuntimeError(f"Telegram API error ({resp.status_code}): {resp.text}")
+        res_json = resp.json()
+        if first_msg_id is None:
+            first_msg_id = res_json.get("result", {}).get("message_id")
+    return first_msg_id
+
+
+def send_telegram_photo(chart_path: str | None, caption: str, silent: bool = False):
+    if not chart_path or not os.path.exists(chart_path):
+        return
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto"
+    try:
+        with open(chart_path, "rb") as photo_file:
+            requests.post(
+                url,
+                data={
+                    "chat_id": TELEGRAM_CHAT_ID,
+                    "caption": caption[:1000],
+                    "disable_notification": str(silent).lower(),
+                },
+                files={"photo": photo_file},
+                timeout=25,
+            )
+    except Exception as e:
+        print(f"Gagal kirim foto chart: {e}")
+
+
+# ================= VIP SIGNAL MANAGER & SELF-LEARNING MEMORY =================
+def load_state() -> dict:
+    default_state = {"signals": [], "meta": {}}
     if not os.path.exists(HISTORY_FILE):
-        return []
+        return default_state
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-            return data if isinstance(data, list) else []
+            if isinstance(data, list):
+                return {"signals": data, "meta": {}}
+            if isinstance(data, dict):
+                data.setdefault("signals", [])
+                data.setdefault("meta", {})
+                return data
+            return default_state
     except Exception:
-        return []
+        return default_state
 
 
-def save_history(history: list[dict]):
+def save_state(state: dict):
     try:
+        state["signals"] = state["signals"][-40:]
         with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-            json.dump(history[-30:], f, indent=2, ensure_ascii=False)
+            json.dump(state, f, indent=2, ensure_ascii=False)
     except Exception as e:
-        print(f"Gagal simpan history: {e}")
+        print(f"Gagal simpan state: {e}")
 
 
-def evaluate_past_signals(history: list[dict], df_m5: pd.DataFrame | None) -> tuple[list[dict], str]:
-    if not history:
-        return history, "Belum ada riwayat sinyal tersimpan (siklus awal)."
-
+def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_price: float, wib_now: str) -> str:
+    signals = state["signals"]
     if df_m5 is not None and not df_m5.empty:
-        recent_high = float(df_m5.tail(12)["High"].max())
-        recent_low = float(df_m5.tail(12)["Low"].min())
+        recent_high = float(df_m5.tail(6)["High"].max())
+        recent_low = float(df_m5.tail(6)["Low"].min())
+    else:
+        recent_high = current_price
+        recent_low = current_price
 
-        for item in history:
-            if item.get("status") != "OPEN":
-                continue
-            direction = item.get("direction")
-            sl = item.get("sl")
-            tp = item.get("tp")
-            if not (direction and sl and tp):
-                continue
+    for sig in signals:
+        status = sig.get("status")
+        if status not in ("PENDING", "ACTIVE"):
+            continue
+
+        direction = sig.get("direction")
+        e1 = float(sig.get("entry1", 0))
+        e2 = float(sig.get("entry2", e1))
+        sl = float(sig.get("sl", 0))
+        tp1 = float(sig.get("tp1", 0))
+        tp2 = float(sig.get("tp2", tp1))
+        tp3 = float(sig.get("tp3", tp2))
+        msg_id = sig.get("message_id")
+
+        if not (direction and e1 and sl and tp1):
+            continue
+
+        # 1. Cek Sinyal PENDING (Limit Order belum tersentuh)
+        if status == "PENDING":
+            if direction == "BUY":
+                # Batal jika keburu terbang melewati TP1 atau jebol SL sebelum menyentuh Entry 1
+                if recent_high >= tp1 or recent_low <= sl:
+                    sig["status"] = "CANCELLED"
+                    sig["pips"] = 0
+                    sig["result_note"] = "Setup batal sebelum menjemput area limit"
+                    send_telegram_msg(
+                        f"🚫 CANCEL LIMIT / SETUP INVALID ({wib_now} WIB)\n"
+                        f"Harga bergerak tanpa menjemput area BUY LIMIT ({e1:.2f} - {e2:.2f}). Hapus pending order!",
+                        reply_to_id=msg_id,
+                    )
+                    continue
+                if recent_low <= e1:
+                    sig["status"] = "ACTIVE"
+                    sig["entry1_filled"] = True
+                    layer_note = "Layer 1 & Layer 2 AKTIF!" if recent_low <= e2 else "Layer 1 AKTIF (Layer 2 standby)"
+                    if recent_low <= e2:
+                        sig["entry2_filled"] = True
+                    send_telegram_msg(
+                        f"⚡ ORDER ACTIVATED ({wib_now} WIB)\n"
+                        f"BUY XAUUSD masuk zona entry! ({layer_note})\n"
+                        f"🛑 SL tetap di {sl:.2f} | 🎯 Target TP1: {tp1:.2f}",
+                        reply_to_id=msg_id,
+                    )
+
+            elif direction == "SELL":
+                if recent_low <= tp1 or recent_high >= sl:
+                    sig["status"] = "CANCELLED"
+                    sig["pips"] = 0
+                    sig["result_note"] = "Setup batal sebelum menjemput area limit"
+                    send_telegram_msg(
+                        f"🚫 CANCEL LIMIT / SETUP INVALID ({wib_now} WIB)\n"
+                        f"Harga bergerak tanpa menjemput area SELL LIMIT ({e1:.2f} - {e2:.2f}). Hapus pending order!",
+                        reply_to_id=msg_id,
+                    )
+                    continue
+                if recent_high >= e1:
+                    sig["status"] = "ACTIVE"
+                    sig["entry1_filled"] = True
+                    layer_note = "Layer 1 & Layer 2 AKTIF!" if recent_high >= e2 else "Layer 1 AKTIF (Layer 2 standby)"
+                    if recent_high >= e2:
+                        sig["entry2_filled"] = True
+                    send_telegram_msg(
+                        f"⚡ ORDER ACTIVATED ({wib_now} WIB)\n"
+                        f"SELL XAUUSD masuk zona entry! ({layer_note})\n"
+                        f"🛑 SL tetap di {sl:.2f} | 🎯 Target TP1: {tp1:.2f}",
+                        reply_to_id=msg_id,
+                    )
+
+        # 2. Cek Sinyal ACTIVE (Posisi sudah berjalan)
+        if sig.get("status") == "ACTIVE":
+            avg_entry = round((e1 + e2) / 2.0, 2) if sig.get("entry2_filled") else e1
+            bep_active = sig.get("tp1_hit", False)
 
             if direction == "BUY":
-                if recent_low <= sl:
-                    item["status"] = "LOSS"
-                    item["result_note"] = f"Kena SL {sl} (Low menyentuh {recent_low:.2f})"
-                elif recent_high >= tp:
-                    item["status"] = "WIN"
-                    item["result_note"] = f"Kena TP {tp} (High menyentuh {recent_high:.2f})"
-            elif direction == "SELL":
-                if recent_high >= sl:
-                    item["status"] = "LOSS"
-                    item["result_note"] = f"Kena SL {sl} (High menyentuh {recent_high:.2f})"
-                elif recent_low <= tp:
-                    item["status"] = "WIN"
-                    item["result_note"] = f"Kena TP {tp} (Low menyentuh {recent_low:.2f})"
+                # Cek Layer 2 tambahan terjemput
+                if not sig.get("entry2_filled") and recent_low <= e2 and recent_low > sl:
+                    sig["entry2_filled"] = True
+                    avg_entry = round((e1 + e2) / 2.0, 2)
+                    send_telegram_msg(
+                        f"➕ LAYER 2 EXECUTED @ {e2:.2f}\n"
+                        f"Kedua layer aktif dengan rata-rata entry {avg_entry:.2f}. SL aman di {sl:.2f}.",
+                        reply_to_id=msg_id,
+                    )
 
-    closed = [h for h in history if h.get("status") in ("WIN", "LOSS")]
+                # Cek SL atau BEP
+                if not bep_active and recent_low <= sl:
+                    loss_pips = -calc_pips(avg_entry, sl)
+                    sig["status"] = "LOSS"
+                    sig["pips"] = loss_pips
+                    sig["closed_at"] = wib_now
+                    sig["result_note"] = f"SL Hit @ {sl:.2f} ({loss_pips} pips)"
+                    send_telegram_msg(
+                        f"❌ SL HIT ({loss_pips} Pips) | {wib_now} WIB\n"
+                        f"Posisi BUY ditutup di {sl:.2f}. Bot masuk mode cooldown {COOLDOWN_MINUTES_AFTER_SL} menit.",
+                        reply_to_id=msg_id,
+                    )
+                    continue
+                elif bep_active and recent_low <= avg_entry:
+                    locked_pips = calc_pips(avg_entry, tp1) // 2
+                    sig["status"] = "WIN"
+                    sig["pips"] = locked_pips
+                    sig["closed_at"] = wib_now
+                    sig["result_note"] = f"TP1 + BEP (+{locked_pips} pips)"
+                    send_telegram_msg(
+                        f"🛡️ BEP TOUCHED (+{locked_pips} Pips Partial Locked)\n"
+                        f"Sisa posisi BUY tertutup aman di titik Entry {avg_entry:.2f} (Risk-Free).",
+                        reply_to_id=msg_id,
+                    )
+                    continue
+
+                # Cek TP3 -> TP2 -> TP1
+                if recent_high >= tp3:
+                    win_pips = calc_pips(avg_entry, tp3)
+                    sig["status"] = "WIN"
+                    sig["tp1_hit"] = True
+                    sig["tp2_hit"] = True
+                    sig["tp3_hit"] = True
+                    sig["pips"] = win_pips
+                    sig["closed_at"] = wib_now
+                    sig["result_note"] = f"TP3 FULL TARGET (+{win_pips} pips)"
+                    send_telegram_msg(
+                        f"🏆 BOOOM!! TP3 FULL TARGET HIT (+{win_pips} Pips) 🚀\n"
+                        f"Seluruh target BUY XAUUSD tercapai sempurna di {tp3:.2f}!",
+                        reply_to_id=msg_id,
+                    )
+                elif recent_high >= tp2 and not sig.get("tp2_hit"):
+                    pips_now = calc_pips(avg_entry, tp2)
+                    sig["tp1_hit"] = True
+                    sig["tp2_hit"] = True
+                    sig["pips"] = pips_now
+                    send_telegram_msg(
+                        f"🔥 TP2 HIT (+{pips_now} Pips) @ {tp2:.2f}!\n"
+                        f"Amankan 75% profit, tahan sisa runner menuju TP3 ({tp3:.2f}) dengan SL di {tp1:.2f}.",
+                        reply_to_id=msg_id,
+                    )
+                elif recent_high >= tp1 and not sig.get("tp1_hit"):
+                    pips_now = calc_pips(avg_entry, tp1)
+                    sig["tp1_hit"] = True
+                    sig["pips"] = pips_now
+                    send_telegram_msg(
+                        f"✅ TP1 HIT (+{pips_now} Pips) @ {tp1:.2f}!\n"
+                        f"Close 50% lot sekarang & WAJIB geser SL ke Entry ({avg_entry:.2f}) -> SET BEP (Risk-Free)!",
+                        reply_to_id=msg_id,
+                    )
+
+            elif direction == "SELL":
+                if not sig.get("entry2_filled") and recent_high >= e2 and recent_high < sl:
+                    sig["entry2_filled"] = True
+                    avg_entry = round((e1 + e2) / 2.0, 2)
+                    send_telegram_msg(
+                        f"➕ LAYER 2 EXECUTED @ {e2:.2f}\n"
+                        f"Kedua layer SELL aktif dengan rata-rata entry {avg_entry:.2f}. SL aman di {sl:.2f}.",
+                        reply_to_id=msg_id,
+                    )
+
+                if not bep_active and recent_high >= sl:
+                    loss_pips = -calc_pips(avg_entry, sl)
+                    sig["status"] = "LOSS"
+                    sig["pips"] = loss_pips
+                    sig["closed_at"] = wib_now
+                    sig["result_note"] = f"SL Hit @ {sl:.2f} ({loss_pips} pips)"
+                    send_telegram_msg(
+                        f"❌ SL HIT ({loss_pips} Pips) | {wib_now} WIB\n"
+                        f"Posisi SELL ditutup di {sl:.2f}. Bot masuk mode cooldown {COOLDOWN_MINUTES_AFTER_SL} menit.",
+                        reply_to_id=msg_id,
+                    )
+                    continue
+                elif bep_active and recent_high >= avg_entry:
+                    locked_pips = calc_pips(avg_entry, tp1) // 2
+                    sig["status"] = "WIN"
+                    sig["pips"] = locked_pips
+                    sig["closed_at"] = wib_now
+                    sig["result_note"] = f"TP1 + BEP (+{locked_pips} pips)"
+                    send_telegram_msg(
+                        f"🛡️ BEP TOUCHED (+{locked_pips} Pips Partial Locked)\n"
+                        f"Sisa posisi SELL tertutup aman di titik Entry {avg_entry:.2f} (Risk-Free).",
+                        reply_to_id=msg_id,
+                    )
+                    continue
+
+                if recent_low <= tp3:
+                    win_pips = calc_pips(avg_entry, tp3)
+                    sig["status"] = "WIN"
+                    sig["tp1_hit"] = True
+                    sig["tp2_hit"] = True
+                    sig["tp3_hit"] = True
+                    sig["pips"] = win_pips
+                    sig["closed_at"] = wib_now
+                    sig["result_note"] = f"TP3 FULL TARGET (+{win_pips} pips)"
+                    send_telegram_msg(
+                        f"🏆 BOOOM!! TP3 FULL TARGET HIT (+{win_pips} Pips) 🚀\n"
+                        f"Seluruh target SELL XAUUSD tercapai sempurna di {tp3:.2f}!",
+                        reply_to_id=msg_id,
+                    )
+                elif recent_low <= tp2 and not sig.get("tp2_hit"):
+                    pips_now = calc_pips(avg_entry, tp2)
+                    sig["tp1_hit"] = True
+                    sig["tp2_hit"] = True
+                    sig["pips"] = pips_now
+                    send_telegram_msg(
+                        f"🔥 TP2 HIT (+{pips_now} Pips) @ {tp2:.2f}!\n"
+                        f"Amankan 75% profit, tahan sisa runner menuju TP3 ({tp3:.2f}) dengan SL di {tp1:.2f}.",
+                        reply_to_id=msg_id,
+                    )
+                elif recent_low <= tp1 and not sig.get("tp1_hit"):
+                    pips_now = calc_pips(avg_entry, tp1)
+                    sig["tp1_hit"] = True
+                    sig["pips"] = pips_now
+                    send_telegram_msg(
+                        f"✅ TP1 HIT (+{pips_now} Pips) @ {tp1:.2f}!\n"
+                        f"Close 50% lot sekarang & WAJIB geser SL ke Entry ({avg_entry:.2f}) -> SET BEP (Risk-Free)!",
+                        reply_to_id=msg_id,
+                    )
+
+    closed = [h for h in signals if h.get("status") in ("WIN", "LOSS")]
     wins = sum(1 for h in closed if h.get("status") == "WIN")
     losses = sum(1 for h in closed if h.get("status") == "LOSS")
+    total_pips = sum(int(h.get("pips", 0)) for h in closed)
     win_rate = f"{(wins / len(closed) * 100):.0f}%" if closed else "N/A"
 
     recent_lessons = []
-    for h in history[-5:]:
+    for h in signals[-5:]:
         recent_lessons.append(
-            f"- [{h.get('time')}] {h.get('direction')} @ {h.get('entry')} | SL:{h.get('sl')} TP:{h.get('tp')} -> {h.get('status')} ({h.get('result_note', 'Masih berjalan')}) | Alasan: {h.get('reason', '-')}"
+            f"- [{h.get('time')}] {h.get('direction')} @ {h.get('entry1')} -> {h.get('status')} ({h.get('result_note', 'Berjalan')}) | {h.get('reason', '-')}"
         )
 
-    summary = (
-        f"Statistik Evaluasi Mandiri: {wins} WIN / {losses} LOSS (Win Rate: {win_rate})\n"
-        + "\n".join(recent_lessons)
+    return (
+        f"Rekam Jejak VIP: {wins}W / {losses}L (WR: {win_rate} | Net: {total_pips:+d} Pips)\n"
+        + ("\n".join(recent_lessons) if recent_lessons else "Belum ada riwayat sinyal.")
     )
-    return history, summary
 
 
-def record_new_signal(history: list[dict], report_text: str, wib_now: str):
-    sig_match = re.search(r"Status Sinyal:\s*(BUY|SELL|WAIT)", report_text, re.IGNORECASE)
-    if not sig_match:
+def check_guardrails(state: dict, now_dt: datetime) -> tuple[bool, str]:
+    today_str = now_dt.strftime("%Y-%m-%d")
+    signals = state["signals"]
+
+    # 1. Cek maksimal sinyal per hari
+    today_signals = [
+        s for s in signals if s.get("date") == today_str and s.get("status") != "CANCELLED"
+    ]
+    if len(today_signals) >= MAX_SIGNALS_PER_DAY:
+        return False, f"Kuota sinyal harian penuh ({MAX_SIGNALS_PER_DAY}/{MAX_SIGNALS_PER_DAY} sinyal tercapai)."
+
+    # 2. Cek Cooldown setelah SL
+    for s in reversed(signals):
+        if s.get("status") == "LOSS" and s.get("closed_at"):
+            try:
+                closed_dt = datetime.strptime(s["closed_at"], "%d %b %Y %H:%M").replace(tzinfo=ZoneInfo("Asia/Jakarta"))
+                mins_passed = (now_dt - closed_dt).total_seconds() / 60.0
+                if 0 <= mins_passed < COOLDOWN_MINUTES_AFTER_SL:
+                    sisa = int(COOLDOWN_MINUTES_AFTER_SL - mins_passed)
+                    return False, f"Mode Cooldown pasca-SL aktif (tunggu {sisa} menit lagi)."
+            except Exception:
+                pass
+            break
+
+    # 3. Cek jika masih ada posisi ACTIVE / PENDING yang belum selesai
+    active_count = sum(1 for s in signals if s.get("status") in ("PENDING", "ACTIVE"))
+    if active_count >= 1:
+        return False, "Masih ada 1 sinyal VIP aktif/pending yang sedang dikawal."
+
+    return True, "OK"
+
+
+def check_prealert_proximity(state: dict, dfs: dict[str, pd.DataFrame], current_price: float, wib_now: str):
+    if current_price <= 0:
         return
-    direction = sig_match.group(1).upper()
-    if direction == "WAIT":
+    meta = state["meta"]
+    last_pa_time = meta.get("last_prealert_ts", 0)
+    if time.time() - last_pa_time < 3600:  # Maksimal 1 pre-alert per jam agar tidak spam
         return
 
-    entry_match = re.search(r"Area Entry:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
-    sl_match = re.search(r"Stop Loss.*?:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
-    tp_match = re.search(r"Take Profit.*?:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
-    reason_match = re.search(r"Keputusan Risk Manager:\s*(.+)", report_text)
+    for tf_label in ["H1", "M15"]:
+        df = dfs.get(tf_label)
+        if df is None or df.empty:
+            continue
+        for z in detect_fvg_zones(df):
+            dist_low = calc_pips(current_price, z["low"])
+            dist_high = calc_pips(current_price, z["high"])
+            min_pips = min(dist_low, dist_high)
+            if 2 <= min_pips <= PREALERT_PIPS_RADIUS:
+                zone_id = f"{tf_label}_{z['type']}_{z['low']:.1f}"
+                if meta.get("last_prealert_zone") == zone_id:
+                    return
+                meta["last_prealert_zone"] = zone_id
+                meta["last_prealert_ts"] = time.time()
+                send_telegram_msg(
+                    f"👀 VIP WATCHLIST PRE-ALERT ({wib_now} WIB)\n"
+                    f"Harga XAUUSD ({current_price:.2f}) tinggal ±{min_pips} pips mendekati area {z['type']} {tf_label} ({z['low']:.2f} - {z['high']:.2f}).\n"
+                    f"⚡ Siapkan MT4/MT5 dan pantau konfirmasi M5!",
+                    silent=False,
+                )
+                return
 
-    if not (entry_match and sl_match and tp_match):
-        return
 
-    entry_val = float(entry_match.group(1))
-    sl_val = float(sl_match.group(1))
-    tp_val = float(tp_match.group(1))
+def maybe_send_daily_vip_briefings(state: dict, now_dt: datetime, wib_now: str, spot_price: float, dxy_status: str):
+    meta = state["meta"]
+    today_str = now_dt.strftime("%Y-%m-%d")
 
-    # Hindari duplikasi sinyal yang sama persis
-    for h in history[-3:]:
-        if h.get("status") == "OPEN" and h.get("direction") == direction and abs(h.get("entry", 0) - entry_val) < 2.0:
-            return
+    # 1. Morning Outlook VIP (Pukul 13:00 - 13:14 WIB)
+    if now_dt.hour == 13 and now_dt.minute < 15 and meta.get("last_outlook_date") != today_str:
+        meta["last_outlook_date"] = today_str
+        send_telegram_msg(
+            f"☀️ VIP MORNING BRIEFING & LONDON OUTLOOK\n"
+            f"🗓️ {wib_now} WIB | 💰 Spot XAUUSD: {spot_price:.2f}\n"
+            f"🌐 {dxy_status}\n\n"
+            f"📋 ATURAN EKSEKUSI HARI INI:\n"
+            f"• Kuota Maksimal: {MAX_SIGNALS_PER_DAY} Sinyal Sniper\n"
+            f"• Risiko Terukur: {RISK_PERCENT}% per trade (Modal ${ACCOUNT_BALANCE:.0f})\n"
+            f"• Fokus Sesi: Sapuan Likuiditas Asia (14:00 WIB) & Ekspansi New York (19:30 WIB)\n"
+            f"🔔 Aktifkan notifikasi grup—sinyal akan otomatis di-reply saat TP1/BEP tercapai!",
+            silent=False,
+        )
 
-    history.append(
-        {
-            "time": wib_now,
-            "direction": direction,
-            "entry": entry_val,
-            "sl": sl_val,
-            "tp": tp_val,
-            "status": "OPEN",
-            "reason": reason_match.group(1).strip()[:140] if reason_match else "Multi-TF Confluence",
-        }
-    )
+    # 2. Rekap Pips Malam VIP (Pukul 23:30 - 23:44 WIB)
+    if now_dt.hour == 23 and 30 <= now_dt.minute < 45 and meta.get("last_recap_date") != today_str:
+        meta["last_recap_date"] = today_str
+        today_closed = [
+            s for s in state["signals"] if s.get("date") == today_str and s.get("status") in ("WIN", "LOSS")
+        ]
+        if not today_closed:
+            recap_body = "Tidak ada posisi yang tutup hari ini (Market belum memberi konfirmasi Grade A+)."
+            net_pips = 0
+        else:
+            lines = []
+            net_pips = 0
+            for idx, s in enumerate(today_closed, 1):
+                pips = int(s.get("pips", 0))
+                net_pips += pips
+                icon = "✅" if pips > 0 else "❌"
+                lines.append(f"{idx}️⃣ {s.get('direction')} @ {s.get('entry1')} ➔ {s.get('result_note')} {icon}")
+            recap_body = "\n".join(lines)
+
+        send_telegram_msg(
+            f"📊 REKAP SINYAL VIP XAUUSD HARI INI\n"
+            f"🗓️ {now_dt.strftime('%d %b %Y')}\n\n"
+            f"{recap_body}\n\n"
+            f"🏆 NET PROFIT HARI INI: {net_pips:+d} PIPS\n"
+            f"😴 Istirahat & jaga psikologi—radar lanjut memantau otomatis besok!",
+            silent=False,
+        )
 
 
 def get_market_data():
@@ -372,12 +701,12 @@ def get_market_data():
         block = (
             f"=== TIMEFRAME {tf['label']} ===\n"
             f"Range High: {swing_high} | Range Low: {swing_low} | Last Close: {df['Close'].iloc[-1]:.2f}\n"
-            f"FVG Terdeteksi Otomatis: {fvg_str}\n"
+            f"FVG Terdeteksi: {fvg_str}\n"
             + "\n".join(lines)
             + "\n"
         )
         market_summary.append(block)
-        time.sleep(1.1)
+        time.sleep(1.0)
 
     if current_price is None:
         current_price = 0.0
@@ -407,36 +736,43 @@ def analyze_with_gemini(
     dxy_info: str,
     session_info: str,
     memory_summary: str,
+    guardrail_ok: bool,
+    guardrail_reason: str,
     chart_path: str | None,
 ) -> str:
     if not GEMINI_API_KEY:
         return "Error: GEMINI_API_KEY belum terpasang di GitHub Secrets."
 
-    prompt = f"""
-Kamu adalah sistem AI Trading Institusional XAUUSD yang terdiri dari 3 Agen Spesialis yang saling berdebat sebelum mengeluarkan keputusan final.
-Waktu: {wib_now} WIB | Harga Spot: {current_price}
-Kondisi Makro: {dxy_info}
-Sesi Market: {session_info}
+    guardrail_instruction = (
+        "STATUS GUARDRAIL: TERBUKA (Boleh keluarkan BUY/SELL jika setup Grade A+ atau Grade B valid)."
+        if guardrail_ok
+        else f"STATUS GUARDRAIL TERKUNCI ({guardrail_reason}) -> WAJIB PUTUSKAN Status Sinyal: WAIT!"
+    )
 
-MEMORI EVALUASI DIRI (Belajar dari sinyal sebelumnya agar tidak mengulangi kesalahan):
+    prompt = f"""
+Kamu adalah Head Analyst Channel Sinyal VIP XAUUSD Institusional yang menggabungkan analisa visual chart, SMC 5 Timeframe (D1-M5), dan Debat 3 Agen.
+Waktu: {wib_now} WIB | Harga Spot: {current_price}
+Makro: {dxy_info} | Sesi: {session_info}
+{guardrail_instruction}
+
+MEMORI & WIN RATE VIP:
 {memory_summary}
 
 DATA OHLC & FVG 5 TIMEFRAME (D1, H4, H1, M15, M5):
 {market_text}
 
-INSTRUKSI DEBAT 3 AGEN & VISION:
-1. Periksa gambar chart visual H1 & M15 yang dilampirkan (jika ada) untuk memvalidasi posisi candlestick terhadap kotak FVG dan garis BSL/SSL.
-2. AGEN 1 (SMC Multi-TF Analyst): Petakan arah market & POI penting (OB/FVG/Liquidity) di D1, H4, H1, M15, dan M5.
-3. AGEN 2 (Contrarian & Trap Hunter): Kritik analisa Agen 1! Cari potensi liquidity sweep/inducement, pertentangan DXY, atau risiko sesi news yang bisa membuat sinyal kena SL.
-4. AGEN 3 (Chief Risk Manager): Timbang argumen Agen 1 vs Agen 2 serta evaluasi memori masa lalu. Hanya keluarkan BUY/SELL jika arah HTF (D1/H4) selaras dengan konfirmasi LTF (M15/M5) dan minimal Risk:Reward 1:2. Jika masih rawan jebakan, wajib putuskan WAIT.
+ATURAN FORMAT VIP:
+- Jika mengeluarkan sinyal BUY atau SELL, wajib berikan 2 titik entry (Layer 1 di batas luar POI/FVG, Layer 2 di area extreme OB/FVG) dengan jarak wajar ($1.5 - $3.0), 1 titik Stop Loss (SL), serta 3 target (TP1 untuk BEP +30-50 pips, TP2 intraday, TP3 swing).
+- Berikan Setup Grade: GRADE A+ (searah D1/H4 + konfirmasi kuat) atau GRADE B (scalp/intraday).
+- Jangan gunakan simbol tabel markdown, backtick, atau tag HTML.
 
-Gunakan format output persis seperti kerangka berikut (tanpa tabel markdown, backtick, atau tag HTML):
+Gunakan format output persis seperti kerangka ini:
 
-🏛️ XAUUSD INSTITUTIONAL AI (VISION + MULTI-AGENT)
+👑 XAUUSD VIP INSTITUTIONAL SIGNAL
 🕒 {wib_now} WIB | 💰 Spot: {current_price}
 🌐 {dxy_info}
 
-1️⃣ PETA STRUKTUR & POI (AGEN 1 - SMC):
+1️⃣ PETA STRUKTUR & POI (D1 - M5):
 • D1: [BULLISH/BEARISH/SIDEWAYS] | 🎯 POI: [Area harga]
 • H4: [BULLISH/BEARISH/SIDEWAYS] | 🎯 POI: [Area harga]
 • H1: [BULLISH/BEARISH/SIDEWAYS] | 🎯 POI: [Area harga]
@@ -444,15 +780,19 @@ Gunakan format output persis seperti kerangka berikut (tanpa tabel markdown, bac
 • M5: [BULLISH/BEARISH/SIDEWAYS] | 🎯 POI: [Area harga]
 
 2️⃣ DEBAT INTERNAL AI:
-⚔️ Argumen Eksekusi (Agen 1): [1-2 kalimat konfluensi terkuat dari chart & data]
-🛡️ Peringatan Jebakan (Agen 2): [1-2 kalimat risiko fakeout/liquidity sweep/DXY]
+⚔️ Konfluensi Utama: [1-2 kalimat alasan terkuat dari chart & struktur]
+🛡️ Peringatan Risiko: [1-2 kalimat risiko liquidity sweep / DXY / sesi]
 
-3️⃣ KEPUTUSAN RISK MANAGER (AGEN 3):
+3️⃣ KEPUTUSAN EKSEKUSI VIP:
 📌 Status Sinyal: [BUY / SELL / WAIT]
-🎯 Area Entry: [Angka harga spesifik]
-🛑 Stop Loss (SL): [Angka harga spesifik]
-✅ Take Profit (TP): [Angka TP1 / TP2]
-🧠 Keputusan Risk Manager: [Alasan final + pelajaran dari memori evaluasi]
+🏅 Setup Grade: [GRADE A+ / GRADE B / NO SETUP]
+🎯 Entry Layer 1: [Angka harga spesifik, misal 3652.50]
+🎯 Entry Layer 2: [Angka harga spesifik, misal 3650.00]
+🛑 Stop Loss (SL): [Angka harga spesifik, misal 3646.00]
+✅ TP1 (Set BEP): [Angka harga spesifik]
+✅ TP2 (Target Utama): [Angka harga spesifik]
+✅ TP3 (Runner): [Angka harga spesifik]
+🧠 Catatan Admin VIP: [2 kalimat instruksi eksekusi & manajemen risiko]
 """
 
     parts = [{"text": prompt}]
@@ -462,7 +802,7 @@ Gunakan format output persis seperti kerangka berikut (tanpa tabel markdown, bac
                 b64_img = base64.b64encode(img_f.read()).decode("utf-8")
             parts.append({"inline_data": {"mime_type": "image/png", "data": b64_img}})
         except Exception as e:
-            print(f"Gagal lampirkan gambar ke Gemini: {e}")
+            print(f"Gagal lampirkan gambar: {e}")
 
     payload = {
         "contents": [{"parts": parts}],
@@ -507,49 +847,70 @@ Gunakan format output persis seperti kerangka berikut (tanpa tabel markdown, bac
     return f"Gagal memproses analisa Gemini: {last_error}"
 
 
-def send_telegram_report(message: str, chart_path: str | None, caption: str):
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("Error: TELEGRAM_TOKEN atau TELEGRAM_CHAT_ID kosong.")
-        return
+def extract_vip_order(report_text: str) -> dict | None:
+    sig_match = re.search(r"Status Sinyal:\s*(BUY|SELL|WAIT)", report_text, re.IGNORECASE)
+    if not sig_match:
+        return None
+    direction = sig_match.group(1).upper()
+    if direction == "WAIT":
+        return None
 
-    if chart_path and os.path.exists(chart_path):
-        photo_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto"
-        try:
-            with open(chart_path, "rb") as photo_file:
-                requests.post(
-                    photo_url,
-                    data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption[:1000]},
-                    files={"photo": photo_file},
-                    timeout=25,
-                )
-        except Exception as e:
-            print(f"Gagal kirim foto chart ke Telegram: {e}")
+    e1_m = re.search(r"Entry Layer 1:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
+    e2_m = re.search(r"Entry Layer 2:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
+    sl_m = re.search(r"Stop Loss.*?:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
+    tp1_m = re.search(r"TP1.*?:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
+    tp2_m = re.search(r"TP2.*?:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
+    tp3_m = re.search(r"TP3.*?:\s*([0-9]+(?:\.[0-9]+)?)", report_text)
+    grade_m = re.search(r"Setup Grade:\s*(GRADE A\+|GRADE B)", report_text, re.IGNORECASE)
+    note_m = re.search(r"Catatan Admin VIP:\s*(.+)", report_text)
 
-    msg_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    for i in range(0, len(message), 4000):
-        chunk = message[i : i + 4000]
-        try:
-            requests.post(msg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": chunk}, timeout=15)
-        except Exception as e:
-            print(f"Gagal kirim teks Telegram: {e}")
+    if not (e1_m and sl_m and tp1_m):
+        return None
+
+    e1 = float(e1_m.group(1))
+    e2 = float(e2_m.group(1)) if e2_m else e1
+    sl = float(sl_m.group(1))
+    tp1 = float(tp1_m.group(1))
+    tp2 = float(tp2_m.group(1)) if tp2_m else tp1
+    tp3 = float(tp3_m.group(1)) if tp3_m else tp2
+
+    return {
+        "direction": direction,
+        "grade": grade_m.group(1).upper() if grade_m else "GRADE B",
+        "entry1": e1,
+        "entry2": e2,
+        "sl": sl,
+        "tp1": tp1,
+        "tp2": tp2,
+        "tp3": tp3,
+        "reason": note_m.group(1).strip()[:140] if note_m else "Multi-TF Confluence",
+    }
 
 
 if __name__ == "__main__":
     now_dt = datetime.now(ZoneInfo("Asia/Jakarta"))
     wib_time = now_dt.strftime("%d %b %Y %H:%M")
+    today_date = now_dt.strftime("%Y-%m-%d")
 
     market_data_text, dfs_map, spot_price, source_used = get_market_data()
     dxy_status = get_dxy_context()
     session_status = get_session_context(now_dt)
 
-    # 1. Evaluasi memori sinyal masa lalu
-    trade_history = load_history()
-    trade_history, mem_summary = evaluate_past_signals(trade_history, dfs_map.get("M5"))
+    # 1. Load state & kelola sinyal VIP aktif (Auto-Reply ORDER ACTIVE / TP1 / TP2 / TP3 / BEP / CANCEL)
+    bot_state = load_state()
+    mem_summary = manage_live_vip_signals(bot_state, dfs_map.get("M5"), spot_price, wib_time)
 
-    # 2. Render chart visual H1 & M15 dengan kotak FVG + BSL/SSL
+    # 2. Cek Briefing Pagi (13:00 WIB) & Rekap Pips Malam (23:30 WIB)
+    maybe_send_daily_vip_briefings(bot_state, now_dt, wib_time, spot_price, dxy_status)
+
+    # 3. Cek Pre-Alert Watchlist jika harga mendekati area FVG H1/M15
+    check_prealert_proximity(bot_state, dfs_map, spot_price, wib_time)
+
+    # 4. Cek Guardrail (Max sinyal harian, Cooldown SL, Sinyal aktif)
+    can_signal, guardrail_msg = check_guardrails(bot_state, now_dt)
+
+    # 5. Render chart H1 & M15 + jalankan analisa AI
     rendered_chart = generate_smc_chart(dfs_map, wib_time, spot_price)
-
-    # 3. Jalankan debat 3 Agen AI + Vision
     analysis_report = analyze_with_gemini(
         market_data_text,
         spot_price,
@@ -557,15 +918,64 @@ if __name__ == "__main__":
         dxy_status,
         session_status,
         mem_summary,
+        can_signal,
+        guardrail_msg,
         rendered_chart,
     )
 
-    # 4. Catat sinyal baru jika status BUY/SELL & simpan ke history.json
-    record_new_signal(trade_history, analysis_report, wib_time)
-    save_history(trade_history)
+    parsed_order = extract_vip_order(analysis_report) if can_signal else None
+    is_wait = parsed_order is None
 
-    final_message = f"{analysis_report}\n\n🧠 {mem_summary.splitlines()[0]}\n📡 Sumber: {source_used}"
-    chart_caption = f"📊 Chart SMC H1 & M15 | {wib_time} WIB | Spot: {spot_price}\n{dxy_status}"
+    lot_block = ""
+    if parsed_order:
+        avg_e = round((parsed_order["entry1"] + parsed_order["entry2"]) / 2.0, 2)
+        total_lot, layer_lot = calc_lot_size(avg_e, parsed_order["sl"])
+        sl_pips = calc_pips(avg_e, parsed_order["sl"])
+        tp1_pips = calc_pips(avg_e, parsed_order["tp1"])
+        tp2_pips = calc_pips(avg_e, parsed_order["tp2"])
+        lot_block = (
+            f"\n💼 KALKULATOR LOT VIP (Modal ${ACCOUNT_BALANCE:.0f} | Risk {RISK_PERCENT}%):\n"
+            f"• Total Lot: {total_lot:.2f} Lot ({layer_lot:.2f} Layer 1 + {layer_lot:.2f} Layer 2)\n"
+            f"• Jarak SL: {sl_pips} Pips | Potensi TP1: +{tp1_pips} Pips | TP2: +{tp2_pips} Pips\n"
+        )
 
+    final_message = (
+        f"{analysis_report}"
+        f"{lot_block}\n"
+        f"📊 {mem_summary.splitlines()[0]}\n"
+        f"📡 Sumber: {source_used}"
+    )
+    chart_caption = f"📊 VIP SMC Chart (H1 & M15) | {wib_time} WIB | Spot: {spot_price}\n{dxy_status}"
+
+    # Kirim gambar chart + laporan (mode senyap jika WAIT, bunyi keras jika BUY/SELL)
+    send_telegram_photo(rendered_chart, chart_caption, silent=is_wait)
+    sent_msg_id = send_telegram_msg(final_message, silent=is_wait)
+
+    # Simpan sinyal baru beserta message_id Telegram agar bisa di-reply otomatis saat kena TP/SL
+    if parsed_order and sent_msg_id:
+        bot_state["signals"].append(
+            {
+                "date": today_date,
+                "time": wib_time,
+                "message_id": sent_msg_id,
+                "status": "PENDING",
+                "direction": parsed_order["direction"],
+                "grade": parsed_order["grade"],
+                "entry1": parsed_order["entry1"],
+                "entry2": parsed_order["entry2"],
+                "sl": parsed_order["sl"],
+                "tp1": parsed_order["tp1"],
+                "tp2": parsed_order["tp2"],
+                "tp3": parsed_order["tp3"],
+                "entry1_filled": False,
+                "entry2_filled": False,
+                "tp1_hit": False,
+                "tp2_hit": False,
+                "tp3_hit": False,
+                "pips": 0,
+                "reason": parsed_order["reason"],
+            }
+        )
+
+    save_state(bot_state)
     print(final_message)
-    send_telegram_report(final_message, rendered_chart, chart_caption)
