@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 21:35",
-      "message_id": 215,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE A+",
-      "entry1": 3638.5,
-      "entry2": 3641.0,
-      "sl": 3645.5,
-      "tp1": 3633.5,
-      "tp2": 3625.0,
-      "tp3": 3615.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi mana",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 21:40",
       "message_id": 217,
       "status": "CANCELLED",
@@ -848,7 +826,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 01:55",
       "message_id": 321,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3607.5,
@@ -862,8 +840,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 65,
-      "reason": "Gunakan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspadai p"
+      "pips": 32,
+      "reason": "Gunakan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspadai p",
+      "closed_at": "02 Dec 2026 02:15",
+      "result_note": "TP1 + BEP (+32 pips)"
     },
     {
       "date": "2026-12-02",
@@ -886,11 +866,32 @@
       "pips": 0,
       "reason": "Gunakan ukuran lot terukur untuk scalping korektif di sesi rollover tipis ini. Segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan ",
       "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 02:15",
+      "message_id": 331,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3609.0,
+      "entry2": 3606.5,
+      "sl": 3603.5,
+      "tp1": 3612.5,
+      "tp2": 3616.0,
+      "tp3": 3620.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan ukuran lot terukur untuk scalping korektif di sesi rollover tipis ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamank"
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bearish FVG_3600.7",
-    "last_prealert_ts": 1796148647.0892258,
+    "last_prealert_zone": "M15_Bullish FVG_3607.0",
+    "last_prealert_ts": 1796152543.0072117,
     "last_outlook_date": "2026-12-01",
     "last_recap_date": "2026-12-01"
   }
