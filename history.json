@@ -156,6 +156,7 @@
   ],
   "meta": {
     "last_prealert_zone": "M15_Bullish FVG_3634.0",
-    "last_prealert_ts": 1796102141.259035
+    "last_prealert_ts": 1796102141.259035,
+    "last_outlook_date": "2026-12-01"
   }
 }
