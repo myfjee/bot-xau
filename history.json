@@ -445,7 +445,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 21:10",
       "message_id": 204,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3642.5,
@@ -460,7 +460,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Sell Limit pada area POI Bearish FVG M5/H1 dan atur alokasi risiko sesuai standar institusional. Wajib menggeser SL ke BEP segera set"
+      "reason": "Pasang Sell Limit pada area POI Bearish FVG M5/H1 dan atur alokasi risiko sesuai standar institusional. Wajib menggeser SL ke BEP segera set",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 21:15",
+      "message_id": 206,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3642.0,
+      "entry2": 3645.0,
+      "sl": 3650.5,
+      "tp1": 3637.0,
+      "tp2": 3630.0,
+      "tp3": 3620.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi mana"
     }
   ],
   "meta": {
