@@ -247,7 +247,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 20:15",
       "message_id": 183,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3663.5,
@@ -262,7 +262,8 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi atur"
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi atur",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
