@@ -113,7 +113,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 07:30",
       "message_id": 109,
-      "status": "PENDING",
+      "status": "ACTIVE",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3610.5,
@@ -122,8 +122,8 @@
       "tp1": 3615.5,
       "tp2": 3622.0,
       "tp3": 3628.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
+      "entry1_filled": true,
+      "entry2_filled": true,
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
@@ -132,7 +132,7 @@
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bullish FVG_3627.0",
-    "last_prealert_ts": 1796079652.80292
+    "last_prealert_zone": "M15_Bearish FVG_3614.0",
+    "last_prealert_ts": 1796085946.476539
   }
 }
