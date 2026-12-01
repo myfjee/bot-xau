@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 22:00",
-      "message_id": 225,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3651.31,
-      "entry2": 3648.5,
-      "sl": 3644.5,
-      "tp1": 3656.0,
-      "tp2": 3662.0,
-      "tp3": 3670.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi mana",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 22:05",
       "message_id": 227,
       "status": "CANCELLED",
@@ -891,6 +869,27 @@
       "reason": "Gunakan ukuran lot terukur untuk scalping korektif ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspadai pel",
       "closed_at": "02 Dec 2026 04:00",
       "result_note": "SL Hit @ 3611.50 (-48 pips)"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 04:05",
+      "message_id": 364,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3611.5,
+      "entry2": 3609.0,
+      "sl": 3606.5,
+      "tp1": 3616.5,
+      "tp2": 3621.0,
+      "tp3": 3626.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan ukuran lot terukur untuk scalping korektif ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspadai per"
     }
   ],
   "meta": {
