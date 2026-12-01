@@ -124,10 +124,10 @@
       "tp3": 3628.0,
       "entry1_filled": true,
       "entry2_filled": true,
-      "tp1_hit": false,
-      "tp2_hit": false,
+      "tp1_hit": true,
+      "tp2_hit": true,
       "tp3_hit": false,
-      "pips": 0,
+      "pips": 130,
       "reason": "Gunakan lot terukur sesuai manajemen risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi re"
     }
   ],
