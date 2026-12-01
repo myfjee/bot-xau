@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 20:25",
-      "message_id": 187,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3654.22,
-      "entry2": 3651.5,
-      "sl": 3647.0,
-      "tp1": 3659.0,
-      "tp2": 3665.0,
-      "tp3": 3672.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai manajemen risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi at",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 20:30",
       "message_id": 189,
       "status": "CANCELLED",
@@ -874,11 +852,32 @@
       "tp3": 3590.0,
       "entry1_filled": true,
       "entry2_filled": true,
+      "tp1_hit": true,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 65,
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional karena ini adalah setup scalping di tengah sesi rollover. Segera geser SL ke BEP beg"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 00:25",
+      "message_id": 280,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3602.5,
+      "entry2": 3605.0,
+      "sl": 3611.5,
+      "tp1": 3597.5,
+      "tp2": 3590.0,
+      "tp3": 3580.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional karena ini adalah setup scalping di tengah sesi rollover. Segera geser SL ke BEP beg"
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional di tengah sesi rollover yang tipis. Segera geser SL ke BEP begitu TP1 tercapai untuk"
     }
   ],
   "meta": {
