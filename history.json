@@ -840,7 +840,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 00:05",
       "message_id": 272,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3612.9,
@@ -854,8 +854,10 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan ukuran lot terukur karena ini adalah setup counter-trend scalping di tengah dominasi DXY kuat. Segera geser SL ke BEP begitu TP1 ter"
+      "pips": -62,
+      "reason": "Gunakan ukuran lot terukur karena ini adalah setup counter-trend scalping di tengah dominasi DXY kuat. Segera geser SL ke BEP begitu TP1 ter",
+      "closed_at": "02 Dec 2026 00:20",
+      "result_note": "SL Hit @ 3604.50 (-62 pips)"
     },
     {
       "date": "2026-12-02",
