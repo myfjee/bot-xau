@@ -6,7 +6,7 @@ import base64
 import requests
 import pandas as pd
 import yfinance as yf
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 try:
@@ -19,11 +19,12 @@ try:
 except ImportError:
     CHART_ENABLED = False
 
-# ================= PENGATURAN VIP & MANAJEMEN RISIKO =================
+# ================= PENGATURAN VIP MODE AGRESIF =================
 ACCOUNT_BALANCE = 500.0        # Modal akun dalam USD (ubah sesuai saldo kamu)
 RISK_PERCENT = 1.0             # Risiko maksimal per sinyal dalam % (misal 1.0 = 1%)
-MAX_SIGNALS_PER_DAY = 3        # Maksimal sinyal BUY/SELL per hari (anti-overtrade)
-COOLDOWN_MINUTES_AFTER_SL = 60 # Jeda menit setelah kena SL (anti-revenge trade)
+MAX_SIGNALS_PER_DAY = 99       # Bebas batas sinyal harian (mode agresif)
+MAX_CONCURRENT_SIGNALS = 5     # Maksimal sinyal aktif/pending berjalan bersamaan
+COOLDOWN_MINUTES_AFTER_SL = 0  # Tanpa jeda waktu setelah kena SL
 PREALERT_PIPS_RADIUS = 20      # Jarak pips dari POI untuk kirim Pre-Alert (20 pips = $2.00)
 
 # ================= API KEYS & SECRETS =================
@@ -59,7 +60,6 @@ def calc_lot_size(avg_entry: float, sl: float) -> tuple[float, float]:
     if sl_dollars < 0.5:
         sl_dollars = 2.0
     risk_usd = ACCOUNT_BALANCE * (RISK_PERCENT / 100.0)
-    # Standar XAUUSD: 1.00 lot = $100 per $1.00 pergerakan harga
     total_lot = max(0.01, round(risk_usd / (sl_dollars * 100.0), 2))
     layer_lot = max(0.01, round(total_lot / 2.0, 2))
     return total_lot, layer_lot
@@ -340,10 +340,8 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
         if not (direction and e1 and sl and tp1):
             continue
 
-        # 1. Cek Sinyal PENDING (Limit Order belum tersentuh)
         if status == "PENDING":
             if direction == "BUY":
-                # Batal jika keburu terbang melewati TP1 atau jebol SL sebelum menyentuh Entry 1
                 if recent_high >= tp1 or recent_low <= sl:
                     sig["status"] = "CANCELLED"
                     sig["pips"] = 0
@@ -391,13 +389,11 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
                         reply_to_id=msg_id,
                     )
 
-        # 2. Cek Sinyal ACTIVE (Posisi sudah berjalan)
         if sig.get("status") == "ACTIVE":
             avg_entry = round((e1 + e2) / 2.0, 2) if sig.get("entry2_filled") else e1
             bep_active = sig.get("tp1_hit", False)
 
             if direction == "BUY":
-                # Cek Layer 2 tambahan terjemput
                 if not sig.get("entry2_filled") and recent_low <= e2 and recent_low > sl:
                     sig["entry2_filled"] = True
                     avg_entry = round((e1 + e2) / 2.0, 2)
@@ -407,7 +403,6 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
                         reply_to_id=msg_id,
                     )
 
-                # Cek SL atau BEP
                 if not bep_active and recent_low <= sl:
                     loss_pips = -calc_pips(avg_entry, sl)
                     sig["status"] = "LOSS"
@@ -416,7 +411,7 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
                     sig["result_note"] = f"SL Hit @ {sl:.2f} ({loss_pips} pips)"
                     send_telegram_msg(
                         f"❌ SL HIT ({loss_pips} Pips) | {wib_now} WIB\n"
-                        f"Posisi BUY ditutup di {sl:.2f}. Bot masuk mode cooldown {COOLDOWN_MINUTES_AFTER_SL} menit.",
+                        f"Posisi BUY ditutup di {sl:.2f}.",
                         reply_to_id=msg_id,
                     )
                     continue
@@ -433,7 +428,6 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
                     )
                     continue
 
-                # Cek TP3 -> TP2 -> TP1
                 if recent_high >= tp3:
                     win_pips = calc_pips(avg_entry, tp3)
                     sig["status"] = "WIN"
@@ -486,7 +480,7 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
                     sig["result_note"] = f"SL Hit @ {sl:.2f} ({loss_pips} pips)"
                     send_telegram_msg(
                         f"❌ SL HIT ({loss_pips} Pips) | {wib_now} WIB\n"
-                        f"Posisi SELL ditutup di {sl:.2f}. Bot masuk mode cooldown {COOLDOWN_MINUTES_AFTER_SL} menit.",
+                        f"Posisi SELL ditutup di {sl:.2f}.",
                         reply_to_id=msg_id,
                     )
                     continue
@@ -559,30 +553,28 @@ def check_guardrails(state: dict, now_dt: datetime) -> tuple[bool, str]:
     today_str = now_dt.strftime("%Y-%m-%d")
     signals = state["signals"]
 
-    # 1. Cek maksimal sinyal per hari
     today_signals = [
         s for s in signals if s.get("date") == today_str and s.get("status") != "CANCELLED"
     ]
     if len(today_signals) >= MAX_SIGNALS_PER_DAY:
         return False, f"Kuota sinyal harian penuh ({MAX_SIGNALS_PER_DAY}/{MAX_SIGNALS_PER_DAY} sinyal tercapai)."
 
-    # 2. Cek Cooldown setelah SL
-    for s in reversed(signals):
-        if s.get("status") == "LOSS" and s.get("closed_at"):
-            try:
-                closed_dt = datetime.strptime(s["closed_at"], "%d %b %Y %H:%M").replace(tzinfo=ZoneInfo("Asia/Jakarta"))
-                mins_passed = (now_dt - closed_dt).total_seconds() / 60.0
-                if 0 <= mins_passed < COOLDOWN_MINUTES_AFTER_SL:
-                    sisa = int(COOLDOWN_MINUTES_AFTER_SL - mins_passed)
-                    return False, f"Mode Cooldown pasca-SL aktif (tunggu {sisa} menit lagi)."
-            except Exception:
-                pass
-            break
+    if COOLDOWN_MINUTES_AFTER_SL > 0:
+        for s in reversed(signals):
+            if s.get("status") == "LOSS" and s.get("closed_at"):
+                try:
+                    closed_dt = datetime.strptime(s["closed_at"], "%d %b %Y %H:%M").replace(tzinfo=ZoneInfo("Asia/Jakarta"))
+                    mins_passed = (now_dt - closed_dt).total_seconds() / 60.0
+                    if 0 <= mins_passed < COOLDOWN_MINUTES_AFTER_SL:
+                        sisa = int(COOLDOWN_MINUTES_AFTER_SL - mins_passed)
+                        return False, f"Mode Cooldown pasca-SL aktif (tunggu {sisa} menit lagi)."
+                except Exception:
+                    pass
+                break
 
-    # 3. Cek jika masih ada posisi ACTIVE / PENDING yang belum selesai
     active_count = sum(1 for s in signals if s.get("status") in ("PENDING", "ACTIVE"))
-    if active_count >= 1:
-        return False, "Masih ada 1 sinyal VIP aktif/pending yang sedang dikawal."
+    if active_count >= MAX_CONCURRENT_SIGNALS:
+        return False, f"Maksimal {MAX_CONCURRENT_SIGNALS} sinyal VIP aktif/pending sedang berjalan bersamaan."
 
     return True, "OK"
 
@@ -592,7 +584,7 @@ def check_prealert_proximity(state: dict, dfs: dict[str, pd.DataFrame], current_
         return
     meta = state["meta"]
     last_pa_time = meta.get("last_prealert_ts", 0)
-    if time.time() - last_pa_time < 3600:  # Maksimal 1 pre-alert per jam agar tidak spam
+    if time.time() - last_pa_time < 3600:
         return
 
     for tf_label in ["H1", "M15"]:
@@ -622,7 +614,6 @@ def maybe_send_daily_vip_briefings(state: dict, now_dt: datetime, wib_now: str, 
     meta = state["meta"]
     today_str = now_dt.strftime("%Y-%m-%d")
 
-    # 1. Morning Outlook VIP (Pukul 13:00 - 13:14 WIB)
     if now_dt.hour == 13 and now_dt.minute < 15 and meta.get("last_outlook_date") != today_str:
         meta["last_outlook_date"] = today_str
         send_telegram_msg(
@@ -630,21 +621,20 @@ def maybe_send_daily_vip_briefings(state: dict, now_dt: datetime, wib_now: str, 
             f"🗓️ {wib_now} WIB | 💰 Spot XAUUSD: {spot_price:.2f}\n"
             f"🌐 {dxy_status}\n\n"
             f"📋 ATURAN EKSEKUSI HARI INI:\n"
-            f"• Kuota Maksimal: {MAX_SIGNALS_PER_DAY} Sinyal Sniper\n"
+            f"• Mode Eksekusi: Agresif (Hingga {MAX_CONCURRENT_SIGNALS} posisi aktif bersamaan)\n"
             f"• Risiko Terukur: {RISK_PERCENT}% per trade (Modal ${ACCOUNT_BALANCE:.0f})\n"
             f"• Fokus Sesi: Sapuan Likuiditas Asia (14:00 WIB) & Ekspansi New York (19:30 WIB)\n"
             f"🔔 Aktifkan notifikasi grup—sinyal akan otomatis di-reply saat TP1/BEP tercapai!",
             silent=False,
         )
 
-    # 2. Rekap Pips Malam VIP (Pukul 23:30 - 23:44 WIB)
     if now_dt.hour == 23 and 30 <= now_dt.minute < 45 and meta.get("last_recap_date") != today_str:
         meta["last_recap_date"] = today_str
         today_closed = [
             s for s in state["signals"] if s.get("date") == today_str and s.get("status") in ("WIN", "LOSS")
         ]
         if not today_closed:
-            recap_body = "Tidak ada posisi yang tutup hari ini (Market belum memberi konfirmasi Grade A+)."
+            recap_body = "Tidak ada posisi yang tutup hari ini."
             net_pips = 0
         else:
             lines = []
@@ -744,7 +734,7 @@ def analyze_with_gemini(
         return "Error: GEMINI_API_KEY belum terpasang di GitHub Secrets."
 
     guardrail_instruction = (
-        "STATUS GUARDRAIL: TERBUKA (Boleh keluarkan BUY/SELL jika setup Grade A+ atau Grade B valid)."
+        "STATUS GUARDRAIL: TERBUKA (Mode Agresif Aktif — segera keluarkan sinyal BUY atau SELL jika ada setup Grade A+ atau Grade B intraday/scalping di H1/M15/M5)."
         if guardrail_ok
         else f"STATUS GUARDRAIL TERKUNCI ({guardrail_reason}) -> WAJIB PUTUSKAN Status Sinyal: WAIT!"
     )
@@ -762,8 +752,8 @@ DATA OHLC & FVG 5 TIMEFRAME (D1, H4, H1, M15, M5):
 {market_text}
 
 ATURAN FORMAT VIP:
-- Jika mengeluarkan sinyal BUY atau SELL, wajib berikan 2 titik entry (Layer 1 di batas luar POI/FVG, Layer 2 di area extreme OB/FVG) dengan jarak wajar ($1.5 - $3.0), 1 titik Stop Loss (SL), serta 3 target (TP1 untuk BEP +30-50 pips, TP2 intraday, TP3 swing).
-- Berikan Setup Grade: GRADE A+ (searah D1/H4 + konfirmasi kuat) atau GRADE B (scalp/intraday).
+- Jika menemukan peluang struktur/FVG/OB/Liquidity Sweep di H1, M15, atau M5, keluarkan sinyal BUY atau SELL (baik Grade A+ maupun Grade B intraday/scalping).
+- Wajib berikan 2 titik entry (Layer 1 di batas luar POI/FVG atau harga running, Layer 2 di area extreme OB/FVG) dengan jarak wajar ($1.5 - $3.0), 1 titik Stop Loss (SL), serta 3 target (TP1 untuk BEP +30-50 pips, TP2 intraday, TP3 swing).
 - Jangan gunakan simbol tabel markdown, backtick, atau tag HTML.
 
 Gunakan format output persis seperti kerangka ini:
@@ -806,7 +796,7 @@ Gunakan format output persis seperti kerangka ini:
 
     payload = {
         "contents": [{"parts": parts}],
-        "generationConfig": {"temperature": 0.2},
+        "generationConfig": {"temperature": 0.25},
     }
 
     last_error = "Unknown error"
@@ -887,6 +877,14 @@ def extract_vip_order(report_text: str) -> dict | None:
     }
 
 
+def is_duplicate_open_signal(signals: list[dict], new_order: dict) -> bool:
+    for s in signals:
+        if s.get("status") in ("PENDING", "ACTIVE") and s.get("direction") == new_order["direction"]:
+            if abs(float(s.get("entry1", 0)) - new_order["entry1"]) < 2.5:
+                return True
+    return False
+
+
 if __name__ == "__main__":
     now_dt = datetime.now(ZoneInfo("Asia/Jakarta"))
     wib_time = now_dt.strftime("%d %b %Y %H:%M")
@@ -906,7 +904,7 @@ if __name__ == "__main__":
     # 3. Cek Pre-Alert Watchlist jika harga mendekati area FVG H1/M15
     check_prealert_proximity(bot_state, dfs_map, spot_price, wib_time)
 
-    # 4. Cek Guardrail (Max sinyal harian, Cooldown SL, Sinyal aktif)
+    # 4. Cek Guardrail Mode Agresif
     can_signal, guardrail_msg = check_guardrails(bot_state, now_dt)
 
     # 5. Render chart H1 & M15 + jalankan analisa AI
@@ -947,12 +945,11 @@ if __name__ == "__main__":
     )
     chart_caption = f"📊 VIP SMC Chart (H1 & M15) | {wib_time} WIB | Spot: {spot_price}\n{dxy_status}"
 
-    # Kirim gambar chart + laporan (mode senyap jika WAIT, bunyi keras jika BUY/SELL)
     send_telegram_photo(rendered_chart, chart_caption, silent=is_wait)
     sent_msg_id = send_telegram_msg(final_message, silent=is_wait)
 
-    # Simpan sinyal baru beserta message_id Telegram agar bisa di-reply otomatis saat kena TP/SL
-    if parsed_order and sent_msg_id:
+    # Simpan sinyal baru beserta message_id Telegram jika bukan order kembar di harga yang sama
+    if parsed_order and sent_msg_id and not is_duplicate_open_signal(bot_state["signals"], parsed_order):
         bot_state["signals"].append(
             {
                 "date": today_date,
