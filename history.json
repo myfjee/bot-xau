@@ -836,6 +836,27 @@
       "pips": 0,
       "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi mana",
       "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 22:45",
+      "message_id": 242,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3608.5,
+      "entry2": 3605.5,
+      "sl": 3602.0,
+      "tp1": 3613.5,
+      "tp2": 3618.0,
+      "tp3": 3624.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi atur"
     }
   ],
   "meta": {
