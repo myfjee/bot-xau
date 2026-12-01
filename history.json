@@ -827,7 +827,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 02:25",
       "message_id": 335,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3611.5,
@@ -841,14 +841,16 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 62,
-      "reason": "Masuk dengan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspa"
+      "pips": 31,
+      "reason": "Masuk dengan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspa",
+      "closed_at": "02 Dec 2026 04:00",
+      "result_note": "TP1 + BEP (+31 pips)"
     },
     {
       "date": "2026-12-02",
       "time": "02 Dec 2026 02:55",
       "message_id": 343,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3615.0,
@@ -862,14 +864,16 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 68,
-      "reason": "Gunakan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspadai p"
+      "pips": 34,
+      "reason": "Gunakan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspadai p",
+      "closed_at": "02 Dec 2026 04:00",
+      "result_note": "TP1 + BEP (+34 pips)"
     },
     {
       "date": "2026-12-02",
       "time": "02 Dec 2026 03:05",
       "message_id": 346,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3617.5,
@@ -883,8 +887,10 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan ukuran lot terukur untuk scalping korektif ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspadai pel"
+      "pips": -48,
+      "reason": "Gunakan ukuran lot terukur untuk scalping korektif ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspadai pel",
+      "closed_at": "02 Dec 2026 04:00",
+      "result_note": "SL Hit @ 3611.50 (-48 pips)"
     }
   ],
   "meta": {
