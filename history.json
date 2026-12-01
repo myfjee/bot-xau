@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 20:00",
-      "message_id": 177,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3661.5,
-      "entry2": 3658.5,
-      "sl": 3654.0,
-      "tp1": 3666.5,
-      "tp2": 3672.0,
-      "tp3": 3678.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai manajemen risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi at",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 20:05",
       "message_id": 179,
       "status": "CANCELLED",
@@ -862,7 +840,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 23:50",
       "message_id": 266,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3610.0,
@@ -877,7 +855,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi renc"
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi renc",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 23:55",
+      "message_id": 268,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3605.13,
+      "entry2": 3602.5,
+      "sl": 3596.5,
+      "tp1": 3610.5,
+      "tp2": 3616.0,
+      "tp3": 3622.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan ukuran lot terukur karena ini adalah setup counter-trend scalping di tengah dominasi DXY kuat. Segera geser SL ke BEP begitu TP1 ter"
     }
   ],
   "meta": {
