@@ -159,7 +159,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 19:53",
       "message_id": 175,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3665.5,
@@ -174,7 +174,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Eksekusi order secara bertahap pada area POI demand M5/M15 sesuai alokasi manajemen risiko institusional. Segera pindahkan Stop Loss ke BEP "
+      "reason": "Eksekusi order secara bertahap pada area POI demand M5/M15 sesuai alokasi manajemen risiko institusional. Segera pindahkan Stop Loss ke BEP ",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 20:00",
+      "message_id": 177,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3661.5,
+      "entry2": 3658.5,
+      "sl": 3654.0,
+      "tp1": 3666.5,
+      "tp2": 3672.0,
+      "tp3": 3678.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur sesuai manajemen risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi at"
     }
   ],
   "meta": {
