@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 22:10",
-      "message_id": 229,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE A+",
-      "entry1": 3624.5,
-      "entry2": 3628.0,
-      "sl": 3633.5,
-      "tp1": 3619.5,
-      "tp2": 3612.0,
-      "tp3": 3600.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Eksekusi entry bertahap sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi ",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 22:15",
       "message_id": 231,
       "status": "CANCELLED",
@@ -874,7 +852,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 04:10",
       "message_id": 366,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3612.0,
@@ -889,7 +867,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan ukuran lot terukur untuk scalping pantulan ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspadai per"
+      "reason": "Gunakan ukuran lot terukur untuk scalping pantulan ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspadai per",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 04:15",
+      "message_id": 368,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3607.5,
+      "entry2": 3605.0,
+      "sl": 3601.5,
+      "tp1": 3612.5,
+      "tp2": 3617.5,
+      "tp3": 3624.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Masuk dengan ukuran lot terukur untuk scalping pantulan ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspada"
     }
   ],
   "meta": {
