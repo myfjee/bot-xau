@@ -113,7 +113,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 07:30",
       "message_id": 109,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3610.5,
@@ -127,8 +127,31 @@
       "tp1_hit": true,
       "tp2_hit": true,
       "tp3_hit": false,
-      "pips": 130,
-      "reason": "Gunakan lot terukur sesuai manajemen risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi re"
+      "pips": 32,
+      "reason": "Gunakan lot terukur sesuai manajemen risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi re",
+      "closed_at": "01 Dec 2026 08:30",
+      "result_note": "TP1 + BEP (+32 pips)"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 08:30",
+      "message_id": 117,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3595.5,
+      "entry2": 3592.5,
+      "sl": 3588.0,
+      "tp1": 3626.5,
+      "tp2": 3645.0,
+      "tp3": 3660.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur mengingat kondisi pasar sesi Asia dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi manaje"
     }
   ],
   "meta": {
