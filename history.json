@@ -203,7 +203,7 @@
       "date": "2026-12-01",
       "time": "01 Dec 2026 20:05",
       "message_id": 179,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3664.5,
@@ -218,7 +218,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. P"
+      "reason": "Lakukan entry secara bertahap sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. P",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "01 Dec 2026 20:10",
+      "message_id": 181,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3663.5,
+      "entry2": 3660.0,
+      "sl": 3655.0,
+      "tp1": 3668.5,
+      "tp2": 3675.0,
+      "tp3": 3682.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi atur"
     }
   ],
   "meta": {
