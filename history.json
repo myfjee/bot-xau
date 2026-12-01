@@ -853,7 +853,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 04:50",
       "message_id": 380,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "SELL",
       "grade": "GRADE B",
       "entry1": 3633.0,
@@ -867,8 +867,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 50,
-      "reason": "Masuk dengan ukuran lot terukur untuk scalping korektif ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspada"
+      "pips": 25,
+      "reason": "Masuk dengan ukuran lot terukur untuk scalping korektif ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspada",
+      "closed_at": "02 Dec 2026 06:25",
+      "result_note": "TP1 + BEP (+25 pips)"
     },
     {
       "date": "2026-12-02",
@@ -893,8 +895,8 @@
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bearish FVG_3632.9",
-    "last_prealert_ts": 1796163645.6279213,
+    "last_prealert_zone": "M15_Bearish FVG_3631.9",
+    "last_prealert_ts": 1796167538.2909677,
     "last_outlook_date": "2026-12-01",
     "last_recap_date": "2026-12-01"
   }
