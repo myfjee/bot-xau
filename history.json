@@ -2,29 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 15:10",
-      "message_id": 612,
-      "status": "WIN",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3614.5,
-      "entry2": 3611.5,
-      "sl": 3606.0,
-      "tp1": 3619.5,
-      "tp2": 3625.0,
-      "tp3": 3632.0,
-      "entry1_filled": true,
-      "entry2_filled": true,
-      "tp1_hit": true,
-      "tp2_hit": true,
-      "tp3_hit": true,
-      "pips": 190,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja",
-      "closed_at": "02 Dec 2026 17:35",
-      "result_note": "TP3 FULL TARGET (+190 pips)"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 15:30",
       "message_id": 619,
       "status": "CANCELLED",
@@ -872,7 +849,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 22:50",
       "message_id": 772,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3669.5,
@@ -887,12 +864,34 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra"
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 22:55",
+      "message_id": 775,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3672.0,
+      "entry2": 3668.5,
+      "sl": 3663.5,
+      "tp1": 3677.5,
+      "tp2": 3685.0,
+      "tp3": 3695.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan pembagian lot masuk bertahap pada kedua layer FVG terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai. D"
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bearish FVG_3678.2",
-    "last_prealert_ts": 1796223340.1378014,
+    "last_prealert_zone": "H1_Bullish FVG_3668.2",
+    "last_prealert_ts": 1796226951.2823894,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-01"
   }
