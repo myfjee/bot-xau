@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 22:55",
-      "message_id": 246,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE A+",
-      "entry1": 3612.5,
-      "entry2": 3616.5,
-      "sl": 3621.5,
-      "tp1": 3607.5,
-      "tp2": 3598.5,
-      "tp3": 3588.6,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi atur",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 23:00",
       "message_id": 248,
       "status": "CANCELLED",
@@ -878,7 +856,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 07:05",
       "message_id": 418,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3603.5,
@@ -893,7 +871,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Masuk bertahap pada dua layer sell limit/retest FVG ini dan segera amankan posisi dengan menggeser SL ke BEP begitu TP1 tercapai (+35 pips)."
+      "reason": "Masuk bertahap pada dua layer sell limit/retest FVG ini dan segera amankan posisi dengan menggeser SL ke BEP begitu TP1 tercapai (+35 pips).",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 07:10",
+      "message_id": 420,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3598.5,
+      "entry2": 3595.5,
+      "sl": 3592.0,
+      "tp1": 3603.5,
+      "tp2": 3608.0,
+      "tp3": 3613.5,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Masuk bertahap pada dua layer area pantulan ini dan segera amankan posisi dengan menggeser SL ke BEP begitu TP1 tercapai (+35 pips). Waspada"
     }
   ],
   "meta": {
