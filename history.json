@@ -877,7 +877,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 07:15",
       "message_id": 422,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3595.25,
@@ -892,7 +892,8 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Masuk bertahap pada kedua area entry buy ini dan segera geser SL ke BEP begitu TP1 tercapai (+35 pips) untuk mengamankan profit. Waspadai vo"
+      "reason": "Masuk bertahap pada kedua area entry buy ini dan segera geser SL ke BEP begitu TP1 tercapai (+35 pips) untuk mengamankan profit. Waspadai vo",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
