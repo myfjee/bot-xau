@@ -855,17 +855,17 @@
       "tp3": 3692.0,
       "entry1_filled": true,
       "entry2_filled": true,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
+      "pips": 57,
       "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga"
     },
     {
       "date": "2026-12-03",
       "time": "03 Dec 2026 00:15",
       "message_id": 805,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3668.5,
@@ -879,13 +879,15 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 65,
-      "reason": "Lakukan entry terbagi pada kedua layer FVG terdekat untuk harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ragu setelah TP"
+      "pips": 32,
+      "reason": "Lakukan entry terbagi pada kedua layer FVG terdekat untuk harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ragu setelah TP",
+      "closed_at": "03 Dec 2026 00:50",
+      "result_note": "TP1 + BEP (+32 pips)"
     }
   ],
   "meta": {
-    "last_prealert_zone": "H1_Bullish FVG_3668.2",
-    "last_prealert_ts": 1796226951.2823894,
+    "last_prealert_zone": "M15_Bullish FVG_3675.4",
+    "last_prealert_ts": 1796233845.5199852,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
