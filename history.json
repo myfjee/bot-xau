@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 13:40",
-      "message_id": 578,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3609.5,
-      "entry2": 3606.0,
-      "sl": 3601.5,
-      "tp1": 3614.5,
-      "tp2": 3622.0,
-      "tp3": 3635.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ke",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 13:45",
       "message_id": 580,
       "status": "CANCELLED",
@@ -829,7 +807,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 21:45",
       "message_id": 744,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3674.5,
@@ -843,8 +821,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 65,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). G"
+      "pips": 32,
+      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). G",
+      "closed_at": "02 Dec 2026 22:00",
+      "result_note": "TP1 + BEP (+32 pips)"
     },
     {
       "date": "2026-12-02",
@@ -872,7 +852,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 21:55",
       "message_id": 750,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3680.1,
@@ -887,7 +867,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di dalam zona FVG terdekat. Segera geser Stop Loss ke Brea"
+      "reason": "Lakukan entry bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di dalam zona FVG terdekat. Segera geser Stop Loss ke Brea",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 22:00",
+      "message_id": 753,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3685.5,
+      "entry2": 3681.0,
+      "sl": 3675.0,
+      "tp1": 3693.5,
+      "tp2": 3702.0,
+      "tp3": 3712.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra"
     }
   ],
   "meta": {
