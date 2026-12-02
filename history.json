@@ -2,29 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 19:35",
-      "message_id": 693,
-      "status": "WIN",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3637.5,
-      "entry2": 3634.5,
-      "sl": 3631.0,
-      "tp1": 3642.5,
-      "tp2": 3647.5,
-      "tp3": 3655.0,
-      "entry1_filled": true,
-      "entry2_filled": true,
-      "tp1_hit": true,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 32,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja",
-      "closed_at": "02 Dec 2026 20:10",
-      "result_note": "TP1 + BEP (+32 pips)"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 19:50",
       "message_id": 698,
       "status": "LOSS",
@@ -883,6 +860,27 @@
       "tp3_hit": false,
       "pips": 0,
       "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "03 Dec 2026 00:15",
+      "message_id": 805,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3668.5,
+      "entry2": 3665.5,
+      "sl": 3662.0,
+      "tp1": 3673.5,
+      "tp2": 3680.0,
+      "tp3": 3688.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry terbagi pada kedua layer FVG terdekat untuk harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ragu setelah TP"
     }
   ],
   "meta": {
