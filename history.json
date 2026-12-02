@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 00:01",
-      "message_id": 270,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3610.0,
-      "entry2": 3607.5,
-      "sl": 3604.0,
-      "tp1": 3614.5,
-      "tp2": 3620.0,
-      "tp3": 3626.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan ukuran lot terukur karena ini adalah setup counter-trend scalping di tengah dominasi DXY kuat. Segera geser SL ke BEP begitu TP1 ter",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 00:05",
       "message_id": 272,
       "status": "LOSS",
@@ -877,7 +855,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 08:10",
       "message_id": 442,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3588.5,
@@ -892,7 +870,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap pada dua layer sell limit yang telah ditentukan di area FVG timeframe kecil. Segera geser Stop Loss ke Breakev"
+      "reason": "Lakukan entry secara bertahap pada dua layer sell limit yang telah ditentukan di area FVG timeframe kecil. Segera geser Stop Loss ke Breakev",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 08:15",
+      "message_id": 444,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3585.0,
+      "entry2": 3588.5,
+      "sl": 3594.0,
+      "tp1": 3580.0,
+      "tp2": 3572.0,
+      "tp3": 3560.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry secara bertahap pada kedua layer sell limit yang telah ditentukan di area pullback timeframe kecil. Segera geser Stop Loss ke "
     }
   ],
   "meta": {
