@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 10:25",
-      "message_id": 502,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3575.19,
-      "entry2": 3572.5,
-      "sl": 3568.5,
-      "tp1": 3580.5,
-      "tp2": 3587.0,
-      "tp3": 3595.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer area support M5 dan FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 ter",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 10:30",
       "message_id": 504,
       "status": "CANCELLED",
@@ -878,11 +856,32 @@
       "tp3": 3645.0,
       "entry1_filled": true,
       "entry2_filled": false,
+      "tp1_hit": true,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 50,
+      "reason": "Masuk bertahap pada kedua layer FVG M5/M15 untuk mendapatkan rata-rata harga presisi saat pullback. Segera geser Stop Loss ke Breakeven tanp"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 17:30",
+      "message_id": 653,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3628.5,
+      "entry2": 3625.5,
+      "sl": 3621.0,
+      "tp1": 3634.5,
+      "tp2": 3642.0,
+      "tp3": 3650.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Masuk bertahap pada kedua layer FVG M5/M15 untuk mendapatkan rata-rata harga presisi saat pullback. Segera geser Stop Loss ke Breakeven tanp"
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja"
     }
   ],
   "meta": {
