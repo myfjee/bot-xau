@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-01",
-      "time": "01 Dec 2026 23:50",
-      "message_id": 266,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE A+",
-      "entry1": 3610.0,
-      "entry2": 3612.5,
-      "sl": 3616.5,
-      "tp1": 3605.0,
-      "tp2": 3598.0,
-      "tp3": 3590.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi renc",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-01",
       "time": "01 Dec 2026 23:55",
       "message_id": 268,
       "status": "CANCELLED",
@@ -877,7 +855,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 08:00",
       "message_id": 438,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE B",
       "entry1": 3590.5,
@@ -892,7 +870,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Masuk bertahap pada kedua layer sell limit di area FVG timeframe kecil dan segera geser SL ke BEP begitu TP1 tercapai (+50 pips) untuk menga"
+      "reason": "Masuk bertahap pada kedua layer sell limit di area FVG timeframe kecil dan segera geser SL ke BEP begitu TP1 tercapai (+50 pips) untuk menga",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 08:05",
+      "message_id": 440,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3589.5,
+      "entry2": 3592.5,
+      "sl": 3596.5,
+      "tp1": 3584.5,
+      "tp2": 3578.0,
+      "tp3": 3568.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Eksekusi bertahap pada area pullback FVG tersebut dan terapkan disiplin ketat. Geser Stop Loss ke Breakeven (BEP) tanpa ragu setelah TP1 ber"
     }
   ],
   "meta": {
