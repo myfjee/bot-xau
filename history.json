@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 07:00",
-      "message_id": 416,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3597.23,
-      "entry2": 3595.5,
-      "sl": 3591.5,
-      "tp1": 3602.0,
-      "tp2": 3607.5,
-      "tp3": 3613.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Masuk dengan ukuran lot terukur untuk scalping pantulan ini dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Waspada",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 07:05",
       "message_id": 418,
       "status": "CANCELLED",
@@ -878,11 +856,32 @@
       "tp3": 3600.0,
       "entry1_filled": true,
       "entry2_filled": true,
+      "tp1_hit": true,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 66,
+      "reason": "Lakukan entry bertahap pada kedua layer area support dan FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercap"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 10:50",
+      "message_id": 511,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3583.5,
+      "entry2": 3580.5,
+      "sl": 3576.5,
+      "tp1": 3588.5,
+      "tp2": 3594.0,
+      "tp3": 3602.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer area support dan FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercap"
+      "reason": "Lakukan entry bertahap pada area support dan FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips"
     }
   ],
   "meta": {
