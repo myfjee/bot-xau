@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 00:30",
-      "message_id": 283,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE B",
-      "entry1": 3605.5,
-      "entry2": 3608.5,
-      "sl": 3613.5,
-      "tp1": 3601.5,
-      "tp2": 3596.0,
-      "tp3": 3588.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Amankan TP1 dan geser SL ke BEP segera setelah tercapai untuk mengantisipasi volatilitas rollover. Gunakan ukuran lot terukur karena ini ada",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 00:35",
       "message_id": 285,
       "status": "WIN",
@@ -875,7 +853,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 08:30",
       "message_id": 451,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3583.4,
@@ -890,7 +868,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada area pullback FVG M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai. Disiplin keta"
+      "reason": "Lakukan entry bertahap pada area pullback FVG M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai. Disiplin keta",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 08:35",
+      "message_id": 453,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3585.0,
+      "entry2": 3581.5,
+      "sl": 3573.5,
+      "tp1": 3592.5,
+      "tp2": 3600.0,
+      "tp3": 3608.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry bertahap pada kedua layer support M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai (+50 pips). "
     }
   ],
   "meta": {
