@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 00:25",
-      "message_id": 280,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE A+",
-      "entry1": 3602.5,
-      "entry2": 3605.0,
-      "sl": 3611.5,
-      "tp1": 3597.5,
-      "tp2": 3590.0,
-      "tp3": 3580.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan lot terukur sesuai alokasi risiko institusional di tengah sesi rollover yang tipis. Segera geser SL ke BEP begitu TP1 tercapai untuk",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 00:30",
       "message_id": 283,
       "status": "CANCELLED",
@@ -875,7 +853,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 08:25",
       "message_id": 448,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3583.37,
@@ -890,12 +868,34 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap pada kedua layer area support dan FVG timeframe kecil. Segera geser Stop Loss ke Breakeven (BEP) tanpa ragu se"
+      "reason": "Lakukan entry secara bertahap pada kedua layer area support dan FVG timeframe kecil. Segera geser Stop Loss ke Breakeven (BEP) tanpa ragu se",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 08:30",
+      "message_id": 451,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3583.4,
+      "entry2": 3580.5,
+      "sl": 3575.0,
+      "tp1": 3588.5,
+      "tp2": 3595.0,
+      "tp3": 3605.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry bertahap pada area pullback FVG M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai. Disiplin keta"
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bearish FVG_3599.5",
-    "last_prealert_ts": 1796171141.5663946,
+    "last_prealert_zone": "M15_Bearish FVG_3589.9",
+    "last_prealert_ts": 1796175059.4234874,
     "last_outlook_date": "2026-12-01",
     "last_recap_date": "2026-12-01"
   }
