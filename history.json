@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 08:30",
-      "message_id": 451,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3583.4,
-      "entry2": 3580.5,
-      "sl": 3575.0,
-      "tp1": 3588.5,
-      "tp2": 3595.0,
-      "tp3": 3605.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada area pullback FVG M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai. Disiplin keta",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 08:35",
       "message_id": 453,
       "status": "WIN",
@@ -867,7 +845,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 12:35",
       "message_id": 552,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3608.0,
@@ -882,7 +860,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Pa"
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Pa",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 12:40",
+      "message_id": 554,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3606.2,
+      "entry2": 3603.5,
+      "sl": 3598.0,
+      "tp1": 3611.2,
+      "tp2": 3616.5,
+      "tp3": 3622.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry bertahap pada kedua layer area FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips"
     }
   ],
   "meta": {
