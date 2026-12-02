@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 11:15",
-      "message_id": 523,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3592.5,
-      "entry2": 3588.5,
-      "sl": 3582.0,
-      "tp1": 3597.5,
-      "tp2": 3603.5,
-      "tp3": 3612.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada area support dan FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 11:20",
       "message_id": 525,
       "status": "CANCELLED",
@@ -876,7 +854,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 20:20",
       "message_id": 710,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3659.5,
@@ -891,7 +869,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja"
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 20:25",
+      "message_id": 712,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3666.0,
+      "entry2": 3663.0,
+      "sl": 3656.0,
+      "tp1": 3671.0,
+      "tp2": 3678.0,
+      "tp3": 3688.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan pembagian lot masuk bertahap pada Layer 1 dan Layer 2 untuk mendapatkan rata-rata harga entry terbaik di dalam FVG M5. Wajib segera "
     }
   ],
   "meta": {
