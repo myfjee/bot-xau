@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 01:05",
-      "message_id": 297,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3600.5,
-      "entry2": 3597.5,
-      "sl": 3592.5,
-      "tp1": 3605.5,
-      "tp2": 3612.0,
-      "tp3": 3618.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan ukuran lot terukur dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan posisi di tengah sesi rollover tipis. Waspadai v",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 01:10",
       "message_id": 301,
       "status": "CANCELLED",
@@ -829,7 +807,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 08:35",
       "message_id": 453,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3585.0,
@@ -843,8 +821,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 92,
-      "reason": "Lakukan entry bertahap pada kedua layer support M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai (+50 pips). "
+      "pips": 46,
+      "reason": "Lakukan entry bertahap pada kedua layer support M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai (+50 pips). ",
+      "closed_at": "02 Dec 2026 08:50",
+      "result_note": "TP1 + BEP (+46 pips)"
     },
     {
       "date": "2026-12-02",
@@ -871,7 +851,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 08:45",
       "message_id": 458,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3588.0,
@@ -886,7 +866,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer area support dan FVG timeframe kecil. Segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 terc"
+      "reason": "Lakukan entry bertahap pada kedua layer area support dan FVG timeframe kecil. Segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 terc",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 08:50",
+      "message_id": 461,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3585.5,
+      "entry2": 3582.5,
+      "sl": 3573.5,
+      "tp1": 3590.5,
+      "tp2": 3596.5,
+      "tp3": 3605.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry secara bertahap pada kedua layer area support dan FVG timeframe kecil. Segera geser Stop Loss ke Breakeven (BEP) tanpa ragu be"
     }
   ],
   "meta": {
