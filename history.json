@@ -873,7 +873,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 22:25",
       "message_id": 763,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3680.5,
@@ -888,7 +888,8 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra"
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
