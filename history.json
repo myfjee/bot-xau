@@ -2,29 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 08:35",
-      "message_id": 453,
-      "status": "WIN",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3585.0,
-      "entry2": 3581.5,
-      "sl": 3573.5,
-      "tp1": 3592.5,
-      "tp2": 3600.0,
-      "tp3": 3608.0,
-      "entry1_filled": true,
-      "entry2_filled": true,
-      "tp1_hit": true,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 46,
-      "reason": "Lakukan entry bertahap pada kedua layer support M5 dan segera geser Stop Loss ke Breakeven (BEP) tanpa ragu begitu TP1 tercapai (+50 pips). ",
-      "closed_at": "02 Dec 2026 08:50",
-      "result_note": "TP1 + BEP (+46 pips)"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 08:40",
       "message_id": 455,
       "status": "LOSS",
@@ -757,7 +734,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 11:35",
       "message_id": 531,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3601.24,
@@ -771,8 +748,10 @@
       "tp1_hit": true,
       "tp2_hit": true,
       "tp3_hit": false,
-      "pips": 181,
-      "reason": "Lakukan entry bertahap pada kedua layer area FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips"
+      "pips": 47,
+      "reason": "Lakukan entry bertahap pada kedua layer area FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips",
+      "closed_at": "02 Dec 2026 12:55",
+      "result_note": "TP1 + BEP (+47 pips)"
     },
     {
       "date": "2026-12-02",
@@ -884,6 +863,27 @@
       "pips": 0,
       "reason": "Lakukan entry bertahap pada kedua layer area FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips",
       "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "02 Dec 2026 12:55",
+      "message_id": 559,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3595.35,
+      "entry2": 3592.0,
+      "sl": 3587.5,
+      "tp1": 3602.0,
+      "tp2": 3610.0,
+      "tp3": 3618.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry bertahap pada kedua layer area FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips"
     }
   ],
   "meta": {
