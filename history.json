@@ -850,7 +850,7 @@
       "date": "2026-12-02",
       "time": "02 Dec 2026 19:35",
       "message_id": 693,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3637.5,
@@ -864,8 +864,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 65,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja"
+      "pips": 32,
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja",
+      "closed_at": "02 Dec 2026 20:10",
+      "result_note": "TP1 + BEP (+32 pips)"
     },
     {
       "date": "2026-12-02",
