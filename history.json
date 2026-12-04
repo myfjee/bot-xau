@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 20:20",
-      "message_id": 710,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3659.5,
-      "entry2": 3654.0,
-      "sl": 3647.5,
-      "tp1": 3664.5,
-      "tp2": 3672.0,
-      "tp3": 3685.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat serta segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). Ja",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 20:25",
       "message_id": 712,
       "status": "CANCELLED",
@@ -867,7 +845,7 @@
       "date": "2026-12-03",
       "time": "03 Dec 2026 01:00",
       "message_id": 822,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3675.5,
@@ -881,13 +859,36 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
+      "pips": -65,
+      "reason": "Lakukan entry bertahap pada kedua layer FVG untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven setelah TP1 terca",
+      "closed_at": "04 Dec 2026 17:10",
+      "result_note": "SL Hit @ 3667.50 (-65 pips)"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 17:10",
+      "message_id": 828,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3640.5,
+      "entry2": 3643.0,
+      "sl": 3647.5,
+      "tp1": 3635.5,
+      "tp2": 3630.5,
+      "tp3": 3620.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven setelah TP1 terca"
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra"
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bullish FVG_3675.4",
-    "last_prealert_ts": 1796233845.5199852,
+    "last_prealert_zone": "M15_Bullish FVG_3636.0",
+    "last_prealert_ts": 1796379006.8862634,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
