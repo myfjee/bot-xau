@@ -871,7 +871,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 22:00",
       "message_id": 941,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3725.0,
@@ -886,12 +886,13 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit"
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bearish FVG_3640.0",
-    "last_prealert_ts": 1796390435.5031862,
+    "last_prealert_zone": "H1_Bullish FVG_3715.2",
+    "last_prealert_ts": 1796396736.4518032,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
