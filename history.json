@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 22:50",
-      "message_id": 772,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3669.5,
-      "entry2": 3666.5,
-      "sl": 3662.0,
-      "tp1": 3674.5,
-      "tp2": 3682.0,
-      "tp3": 3691.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 22:55",
       "message_id": 775,
       "status": "CANCELLED",
@@ -874,7 +852,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 20:40",
       "message_id": 910,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3698.5,
@@ -889,7 +867,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Multi-TF Confluence"
+      "reason": "Multi-TF Confluence",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 20:45",
+      "message_id": 912,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3695.5,
+      "entry2": 3692.5,
+      "sl": 3686.0,
+      "tp1": 3700.5,
+      "tp2": 3713.5,
+      "tp3": 3730.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit secara bertahap pada zona FVG M5/H4 untuk memperoleh harga rata-rata terbaik saat New York Killzone. Wajib memindahkan Stop"
     }
   ],
   "meta": {
