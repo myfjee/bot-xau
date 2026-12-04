@@ -874,7 +874,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 20:15",
       "message_id": 900,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3637.5,
@@ -889,12 +889,13 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Sell Limit bertahap di zona FVG M5 dan M15 untuk mendapatkan rata-rata entry presisi. Wajib geser SL ke titik BEP secara instan setel"
+      "reason": "Pasang Sell Limit bertahap di zona FVG M5 dan M15 untuk mendapatkan rata-rata entry presisi. Wajib geser SL ke titik BEP secara instan setel",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
-    "last_prealert_zone": "H1_Bearish FVG_3653.5",
-    "last_prealert_ts": 1796386542.960911,
+    "last_prealert_zone": "M15_Bearish FVG_3640.0",
+    "last_prealert_ts": 1796390435.5031862,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
