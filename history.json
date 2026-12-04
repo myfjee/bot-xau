@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 20:50",
-      "message_id": 722,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3689.9,
-      "entry2": 3686.5,
-      "sl": 3682.0,
-      "tp1": 3694.9,
-      "tp2": 3701.0,
-      "tp3": 3708.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). J",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 20:55",
       "message_id": 725,
       "status": "CANCELLED",
@@ -780,7 +758,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 17:10",
       "message_id": 828,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3640.5,
@@ -794,8 +772,10 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra"
+      "pips": -58,
+      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra",
+      "closed_at": "04 Dec 2026 18:10",
+      "result_note": "SL Hit @ 3647.50 (-58 pips)"
     },
     {
       "date": "2026-12-04",
@@ -883,6 +863,27 @@
       "tp3_hit": false,
       "pips": 0,
       "reason": "Pasang Sell Limit atau eksekusi bertahap pada kedua layer POI M15/M5 untuk mendapatkan harga rata-rata terbaik saat ekspansi London berlangs"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 18:10",
+      "message_id": 849,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3652.5,
+      "entry2": 3655.5,
+      "sl": 3661.5,
+      "tp1": 3645.0,
+      "tp2": 3635.0,
+      "tp3": 3620.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1/H4 untuk mendapatkan harga rata-rata terbaik saat Judas Swing berlangsung. Segera geser S"
     }
   ],
   "meta": {
