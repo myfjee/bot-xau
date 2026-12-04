@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 22:10",
-      "message_id": 757,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3680.0,
-      "entry2": 3677.5,
-      "sl": 3673.5,
-      "tp1": 3685.0,
-      "tp2": 3693.0,
-      "tp3": 3705.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan pembagian lot masuk bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 22:15",
       "message_id": 759,
       "status": "CANCELLED",
@@ -851,7 +829,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 19:35",
       "message_id": 887,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3649.5,
@@ -865,14 +843,16 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
-      "reason": "Pasang Buy Limit bertahap pada kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat ekspansi New York Killzone berlangsung. S"
+      "pips": -55,
+      "reason": "Pasang Buy Limit bertahap pada kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat ekspansi New York Killzone berlangsung. S",
+      "closed_at": "04 Dec 2026 20:05",
+      "result_note": "SL Hit @ 3642.50 (-55 pips)"
     },
     {
       "date": "2026-12-04",
       "time": "04 Dec 2026 20:00",
       "message_id": 893,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3643.5,
@@ -887,7 +867,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan manajemen lot yang bijak dan segera geser SL ke titik BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko ketat s"
+      "reason": "Gunakan manajemen lot yang bijak dan segera geser SL ke titik BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko ketat s",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 20:05",
+      "message_id": 896,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE B",
+      "entry1": 3645.5,
+      "entry2": 3648.0,
+      "sl": 3652.0,
+      "tp1": 3641.5,
+      "tp2": 3633.0,
+      "tp3": 3622.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Eksekusi Sell Limit bertahap pada area FVG M5 untuk mendapatkan rata-rata harga entry optimal saat New York Killzone. Begitu harga menyentuh"
     }
   ],
   "meta": {
