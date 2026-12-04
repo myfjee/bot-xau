@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-04",
-      "time": "04 Dec 2026 20:10",
-      "message_id": 898,
-      "status": "CANCELLED",
-      "direction": "SELL",
-      "grade": "GRADE A+",
-      "entry1": 3635.0,
-      "entry2": 3638.0,
-      "sl": 3644.5,
-      "tp1": 3630.0,
-      "tp2": 3622.0,
-      "tp3": 3610.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Gunakan manajemen lot yang disiplin dan segera geser SL ke titik BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko keta",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-04",
       "time": "04 Dec 2026 20:15",
       "message_id": 900,
       "status": "CANCELLED",
@@ -830,10 +808,10 @@
       "tp3": 3795.0,
       "entry1_filled": true,
       "entry2_filled": true,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
+      "pips": 112,
       "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit"
     },
     {
@@ -862,7 +840,7 @@
       "date": "2026-12-05",
       "time": "05 Dec 2026 00:20",
       "message_id": 994,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3767.5,
@@ -877,7 +855,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit"
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "05 Dec 2026 00:25",
+      "message_id": 997,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3771.3,
+      "entry2": 3768.5,
+      "sl": 3765.0,
+      "tp1": 3776.0,
+      "tp2": 3782.0,
+      "tp3": 3790.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke titik BEP "
     }
   ],
   "meta": {
