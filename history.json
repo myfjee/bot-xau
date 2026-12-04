@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 20:55",
-      "message_id": 725,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3696.3,
-      "entry2": 3688.2,
-      "sl": 3682.0,
-      "tp1": 3706.0,
-      "tp2": 3715.0,
-      "tp3": 3725.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). J",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 21:00",
       "message_id": 727,
       "status": "CANCELLED",
@@ -868,7 +846,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 18:10",
       "message_id": 849,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3652.5,
@@ -883,12 +861,34 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1/H4 untuk mendapatkan harga rata-rata terbaik saat Judas Swing berlangsung. Segera geser S"
+      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1/H4 untuk mendapatkan harga rata-rata terbaik saat Judas Swing berlangsung. Segera geser S",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 18:15",
+      "message_id": 852,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3651.5,
+      "entry2": 3654.5,
+      "sl": 3659.0,
+      "tp1": 3645.0,
+      "tp2": 3637.0,
+      "tp3": 3631.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Sell Limit bertahap pada kedua layer supply H1/M15 untuk mengamankan harga rata-rata terbaik saat Judas Swing berlangsung. Segera ges"
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bullish FVG_3636.0",
-    "last_prealert_ts": 1796379006.8862634,
+    "last_prealert_zone": "M15_Bullish FVG_3646.6",
+    "last_prealert_ts": 1796382939.2384505,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
