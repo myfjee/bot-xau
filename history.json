@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 21:10",
-      "message_id": 731,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3687.5,
-      "entry2": 3684.5,
-      "sl": 3680.0,
-      "tp1": 3692.5,
-      "tp2": 3698.0,
-      "tp3": 3705.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). J",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 21:15",
       "message_id": 733,
       "status": "CANCELLED",
@@ -870,7 +848,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 18:25",
       "message_id": 857,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3655.0,
@@ -885,7 +863,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1 untuk mengamankan average harga terbaik saat Judas Swing berlangsung. Wajib segera mengge"
+      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1 untuk mengamankan average harga terbaik saat Judas Swing berlangsung. Wajib segera mengge",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 18:30",
+      "message_id": 859,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3651.5,
+      "entry2": 3648.5,
+      "sl": 3644.0,
+      "tp1": 3656.5,
+      "tp2": 3666.0,
+      "tp3": 3676.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat London Killzone berlangsung. Segera geser S"
     }
   ],
   "meta": {
