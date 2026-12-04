@@ -2,29 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 21:45",
-      "message_id": 744,
-      "status": "WIN",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3674.5,
-      "entry2": 3671.5,
-      "sl": 3667.5,
-      "tp1": 3679.5,
-      "tp2": 3688.0,
-      "tp3": 3700.0,
-      "entry1_filled": true,
-      "entry2_filled": true,
-      "tp1_hit": true,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 32,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). G",
-      "closed_at": "02 Dec 2026 22:00",
-      "result_note": "TP1 + BEP (+32 pips)"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 21:50",
       "message_id": 746,
       "status": "CANCELLED",
@@ -805,7 +782,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 18:40",
       "message_id": 863,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3656.8,
@@ -819,8 +796,10 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan eksekusi buy bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di London Killzone. Segera geser SL ke BEP begitu T"
+      "pips": -62,
+      "reason": "Lakukan eksekusi buy bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di London Killzone. Segera geser SL ke BEP begitu T",
+      "closed_at": "04 Dec 2026 19:20",
+      "result_note": "SL Hit @ 3649.00 (-62 pips)"
     },
     {
       "date": "2026-12-04",
@@ -848,7 +827,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 18:55",
       "message_id": 869,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3657.5,
@@ -862,8 +841,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 50,
-      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1 untuk mengamankan average entry terbaik saat Judas Swing London Killzone berlangsung. Seg"
+      "pips": 25,
+      "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1 untuk mengamankan average entry terbaik saat Judas Swing London Killzone berlangsung. Seg",
+      "closed_at": "04 Dec 2026 19:20",
+      "result_note": "TP1 + BEP (+25 pips)"
     },
     {
       "date": "2026-12-04",
@@ -885,6 +866,27 @@
       "tp3_hit": false,
       "pips": 0,
       "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat ekspansi Sesi New York berlangsung. Segera "
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 19:20",
+      "message_id": 880,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3649.5,
+      "entry2": 3647.0,
+      "sl": 3643.5,
+      "tp1": 3653.5,
+      "tp2": 3658.0,
+      "tp3": 3668.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/H1 untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera geser"
     }
   ],
   "meta": {
