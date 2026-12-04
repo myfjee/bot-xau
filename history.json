@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 21:55",
-      "message_id": 750,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3680.1,
-      "entry2": 3674.5,
-      "sl": 3669.0,
-      "tp1": 3685.1,
-      "tp2": 3695.0,
-      "tp3": 3705.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di dalam zona FVG terdekat. Segera geser Stop Loss ke Brea",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 22:00",
       "message_id": 753,
       "status": "CANCELLED",
@@ -873,7 +851,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 19:25",
       "message_id": 883,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3645.0,
@@ -888,7 +866,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Buy Limit bertahap pada kedua layer FVG M15/H1 untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera ges"
+      "reason": "Pasang Buy Limit bertahap pada kedua layer FVG M15/H1 untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera ges",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 19:30",
+      "message_id": 885,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3645.0,
+      "entry2": 3642.5,
+      "sl": 3637.5,
+      "tp1": 3649.5,
+      "tp2": 3657.0,
+      "tp3": 3668.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit di kedua layer (3645.00 dan 3642.50) untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera ges"
     }
   ],
   "meta": {
