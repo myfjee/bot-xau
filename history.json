@@ -775,7 +775,7 @@
       "date": "2026-12-05",
       "time": "05 Dec 2026 00:00",
       "message_id": 988,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE B",
       "entry1": 3765.0,
@@ -789,8 +789,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 112,
-      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit"
+      "pips": 56,
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit",
+      "closed_at": "05 Dec 2026 00:40",
+      "result_note": "TP1 + BEP (+56 pips)"
     },
     {
       "date": "2026-12-05",
@@ -882,8 +884,8 @@
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bullish FVG_3741.7",
-    "last_prealert_ts": 1796400940.8560247,
+    "last_prealert_zone": "H1_Bullish FVG_3741.7",
+    "last_prealert_ts": 1796406042.2758603,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-04"
   }
