@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 21:50",
-      "message_id": 746,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3671.5,
-      "entry2": 3668.5,
-      "sl": 3664.0,
-      "tp1": 3676.5,
-      "tp2": 3682.0,
-      "tp3": 3690.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan pembagian lot masuk bertahap pada Layer 1 dan Layer 2 untuk mendapatkan rata-rata harga entry terbaik di dalam zona FVG terdekat. Se",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 21:55",
       "message_id": 750,
       "status": "CANCELLED",
@@ -850,7 +828,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 19:10",
       "message_id": 873,
-      "status": "ACTIVE",
+      "status": "LOSS",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3653.5,
@@ -864,14 +842,16 @@
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
-      "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat ekspansi Sesi New York berlangsung. Segera "
+      "pips": -62,
+      "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat ekspansi Sesi New York berlangsung. Segera ",
+      "closed_at": "04 Dec 2026 19:25",
+      "result_note": "SL Hit @ 3646.00 (-62 pips)"
     },
     {
       "date": "2026-12-04",
       "time": "04 Dec 2026 19:20",
       "message_id": 880,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3649.5,
@@ -886,7 +866,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/H1 untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera geser"
+      "reason": "Pasang Buy Limit bertahap di kedua layer FVG M15/H1 untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera geser",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 19:25",
+      "message_id": 883,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3645.0,
+      "entry2": 3642.5,
+      "sl": 3638.5,
+      "tp1": 3651.5,
+      "tp2": 3658.0,
+      "tp3": 3668.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit bertahap pada kedua layer FVG M15/H1 untuk mengamankan average entry terbaik saat New York Killzone berlangsung. Segera ges"
     }
   ],
   "meta": {
