@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 23:45",
-      "message_id": 794,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3669.4,
-      "entry2": 3666.5,
-      "sl": 3661.0,
-      "tp1": 3674.5,
-      "tp2": 3682.0,
-      "tp3": 3695.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan pembagian lot masuk bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Brea",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 23:50",
       "message_id": 797,
       "status": "CANCELLED",
@@ -873,7 +851,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 21:15",
       "message_id": 926,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3722.5,
@@ -888,7 +866,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M15/M5 untuk memperoleh harga rata-rata terbaik saat terjadi retracement Sesi New"
+      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M15/M5 untuk memperoleh harga rata-rata terbaik saat terjadi retracement Sesi New",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 21:20",
+      "message_id": 928,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3708.5,
+      "entry2": 3705.5,
+      "sl": 3698.0,
+      "tp1": 3716.5,
+      "tp2": 3724.0,
+      "tp3": 3732.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M5 untuk memperoleh harga rata-rata terbaik saat terjadi pullback Sesi New York. "
     }
   ],
   "meta": {
