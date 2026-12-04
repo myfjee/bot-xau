@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-03",
-      "time": "03 Dec 2026 00:55",
-      "message_id": 820,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3676.5,
-      "entry2": 3673.5,
-      "sl": 3669.0,
-      "tp1": 3681.5,
-      "tp2": 3686.0,
-      "tp3": 3692.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry terbagi pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa rag",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-03",
       "time": "03 Dec 2026 01:00",
       "message_id": 822,
       "status": "LOSS",
@@ -871,7 +849,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 21:55",
       "message_id": 939,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3729.5,
@@ -886,7 +864,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan pembagian lot secara bertahap pada kedua layer FVG M5 untuk memperoleh rata-rata harga terbaik saat pullback. Segera geser Stop Loss"
+      "reason": "Lakukan pembagian lot secara bertahap pada kedua layer FVG M5 untuk memperoleh rata-rata harga terbaik saat pullback. Segera geser Stop Loss",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 22:00",
+      "message_id": 941,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3725.0,
+      "entry2": 3722.5,
+      "sl": 3717.5,
+      "tp1": 3730.0,
+      "tp2": 3738.0,
+      "tp3": 3748.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit"
     }
   ],
   "meta": {
