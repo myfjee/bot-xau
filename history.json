@@ -2,29 +2,6 @@
   "signals": [
     {
       "date": "2026-12-04",
-      "time": "04 Dec 2026 19:35",
-      "message_id": 887,
-      "status": "LOSS",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3649.5,
-      "entry2": 3646.5,
-      "sl": 3642.5,
-      "tp1": 3654.5,
-      "tp2": 3659.5,
-      "tp3": 3665.0,
-      "entry1_filled": true,
-      "entry2_filled": true,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": -55,
-      "reason": "Pasang Buy Limit bertahap pada kedua layer FVG M15/M5 untuk mengamankan average entry terbaik saat ekspansi New York Killzone berlangsung. S",
-      "closed_at": "04 Dec 2026 20:05",
-      "result_note": "SL Hit @ 3642.50 (-55 pips)"
-    },
-    {
-      "date": "2026-12-04",
       "time": "04 Dec 2026 20:00",
       "message_id": 893,
       "status": "CANCELLED",
@@ -881,6 +858,27 @@
       "pips": 0,
       "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit",
       "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "05 Dec 2026 00:00",
+      "message_id": 988,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE B",
+      "entry1": 3765.0,
+      "entry2": 3756.5,
+      "sl": 3748.0,
+      "tp1": 3772.0,
+      "tp2": 3782.0,
+      "tp3": 3795.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit"
     }
   ],
   "meta": {
