@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 22:21",
-      "message_id": 761,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3679.3,
-      "entry2": 3676.5,
-      "sl": 3672.0,
-      "tp1": 3684.5,
-      "tp2": 3691.0,
-      "tp3": 3702.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 22:25",
       "message_id": 763,
       "status": "CANCELLED",
@@ -874,7 +852,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 20:10",
       "message_id": 898,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3635.0,
@@ -889,7 +867,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan manajemen lot yang disiplin dan segera geser SL ke titik BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko keta"
+      "reason": "Gunakan manajemen lot yang disiplin dan segera geser SL ke titik BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko keta",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 20:15",
+      "message_id": 900,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3637.5,
+      "entry2": 3640.5,
+      "sl": 3645.0,
+      "tp1": 3631.0,
+      "tp2": 3622.0,
+      "tp3": 3610.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Sell Limit bertahap di zona FVG M5 dan M15 untuk mendapatkan rata-rata entry presisi. Wajib geser SL ke titik BEP secara instan setel"
     }
   ],
   "meta": {
