@@ -873,7 +873,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 21:35",
       "message_id": 932,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3724.0,
@@ -888,7 +888,8 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di area pullback M5. Segera geser Stop Loss ke titi"
+      "reason": "Lakukan entry secara bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di area pullback M5. Segera geser Stop Loss ke titi",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
