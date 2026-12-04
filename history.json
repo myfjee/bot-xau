@@ -859,17 +859,17 @@
       "tp3": 3632.0,
       "entry1_filled": true,
       "entry2_filled": false,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 0,
+      "pips": 50,
       "reason": "Pasang Sell Limit bertahap pada kedua layer POI H1 untuk mengamankan average entry terbaik saat Judas Swing London Killzone berlangsung. Seg"
     },
     {
       "date": "2026-12-04",
       "time": "04 Dec 2026 19:10",
       "message_id": 873,
-      "status": "PENDING",
+      "status": "ACTIVE",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3653.5,
@@ -878,8 +878,8 @@
       "tp1": 3658.5,
       "tp2": 3666.0,
       "tp3": 3675.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
+      "entry1_filled": true,
+      "entry2_filled": true,
       "tp1_hit": false,
       "tp2_hit": false,
       "tp3_hit": false,
@@ -888,8 +888,8 @@
     }
   ],
   "meta": {
-    "last_prealert_zone": "M15_Bullish FVG_3646.6",
-    "last_prealert_ts": 1796382939.2384505,
+    "last_prealert_zone": "H1_Bearish FVG_3653.5",
+    "last_prealert_ts": 1796386542.960911,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
