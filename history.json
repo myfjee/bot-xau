@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 23:40",
-      "message_id": 792,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3671.5,
-      "entry2": 3668.5,
-      "sl": 3663.5,
-      "tp1": 3676.0,
-      "tp2": 3684.0,
-      "tp3": 3705.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan pembagian lot masuk bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Brea",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 23:45",
       "message_id": 794,
       "status": "CANCELLED",
@@ -828,7 +806,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 21:00",
       "message_id": 918,
-      "status": "ACTIVE",
+      "status": "WIN",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3708.5,
@@ -842,8 +820,10 @@
       "tp1_hit": true,
       "tp2_hit": false,
       "tp3_hit": false,
-      "pips": 115,
-      "reason": "Pasang Buy Limit secara bertahap pada kedua layer untuk memperoleh harga rata-rata terbaik saat pullback Sesi New York. Wajib menggeser Stop"
+      "pips": 57,
+      "reason": "Pasang Buy Limit secara bertahap pada kedua layer untuk memperoleh harga rata-rata terbaik saat pullback Sesi New York. Wajib menggeser Stop",
+      "closed_at": "04 Dec 2026 21:15",
+      "result_note": "TP1 + BEP (+57 pips)"
     },
     {
       "date": "2026-12-04",
@@ -871,7 +851,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 21:10",
       "message_id": 923,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3723.5,
@@ -886,7 +866,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M5 untuk memperoleh harga rata-rata terbaik saat terjadi retracement Sesi New Yor"
+      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M5 untuk memperoleh harga rata-rata terbaik saat terjadi retracement Sesi New Yor",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 21:15",
+      "message_id": 926,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3722.5,
+      "entry2": 3719.5,
+      "sl": 3713.5,
+      "tp1": 3727.5,
+      "tp2": 3735.0,
+      "tp3": 3748.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M15/M5 untuk memperoleh harga rata-rata terbaik saat terjadi retracement Sesi New"
     }
   ],
   "meta": {
