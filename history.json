@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 22:40",
-      "message_id": 768,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3665.4,
-      "entry2": 3662.5,
-      "sl": 3657.0,
-      "tp1": 3673.0,
-      "tp2": 3683.0,
-      "tp3": 3695.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan pembagian lot masuk bertahap pada kedua layer FVG terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai. D",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 22:45",
       "message_id": 770,
       "status": "CANCELLED",
@@ -874,7 +852,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 20:30",
       "message_id": 906,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3685.0,
@@ -889,7 +867,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Gunakan manajemen lot bijak dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko ketat demi menjaga"
+      "reason": "Gunakan manajemen lot bijak dan segera geser SL ke BEP begitu TP1 tercapai untuk mengamankan profit. Patuhi aturan risiko ketat demi menjaga",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 20:35",
+      "message_id": 908,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3693.5,
+      "entry2": 3690.5,
+      "sl": 3684.5,
+      "tp1": 3698.5,
+      "tp2": 3712.0,
+      "tp3": 3730.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Buy Limit bertahap di area FVG H4/M5 untuk memperoleh harga rata-rata terbaik saat New York Killzone. Wajib menggeser Stop Loss ke ti"
     }
   ],
   "meta": {
