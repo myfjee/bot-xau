@@ -2,29 +2,6 @@
   "signals": [
     {
       "date": "2026-12-04",
-      "time": "04 Dec 2026 18:40",
-      "message_id": 863,
-      "status": "LOSS",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3656.8,
-      "entry2": 3653.5,
-      "sl": 3649.0,
-      "tp1": 3661.8,
-      "tp2": 3668.0,
-      "tp3": 3676.0,
-      "entry1_filled": true,
-      "entry2_filled": true,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": -62,
-      "reason": "Lakukan eksekusi buy bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di London Killzone. Segera geser SL ke BEP begitu T",
-      "closed_at": "04 Dec 2026 19:20",
-      "result_note": "SL Hit @ 3649.00 (-62 pips)"
-    },
-    {
-      "date": "2026-12-04",
       "time": "04 Dec 2026 18:50",
       "message_id": 867,
       "status": "CANCELLED",
@@ -884,11 +861,32 @@
       "pips": 0,
       "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke tit",
       "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 23:15",
+      "message_id": 971,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3754.8,
+      "entry2": 3743.2,
+      "sl": 3737.5,
+      "tp1": 3759.8,
+      "tp2": 3768.5,
+      "tp3": 3778.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke titik "
     }
   ],
   "meta": {
-    "last_prealert_zone": "H1_Bullish FVG_3715.2",
-    "last_prealert_ts": 1796396736.4518032,
+    "last_prealert_zone": "M15_Bullish FVG_3741.7",
+    "last_prealert_ts": 1796400940.8560247,
     "last_outlook_date": "2026-12-02",
     "last_recap_date": "2026-12-02"
   }
