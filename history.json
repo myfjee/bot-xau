@@ -1,28 +1,6 @@
 {
   "signals": [
     {
-      "date": "2026-12-02",
-      "time": "02 Dec 2026 23:55",
-      "message_id": 799,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE B",
-      "entry1": 3668.3,
-      "entry2": 3665.5,
-      "sl": 3662.0,
-      "tp1": 3673.5,
-      "tp2": 3678.0,
-      "tp3": 3685.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG terdekat untuk mendapatkan harga rata-rata terbaik. Segera geser Stop Loss ke Breakeven tanpa ra",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
       "date": "2026-12-03",
       "time": "03 Dec 2026 00:00",
       "message_id": 801,
@@ -890,6 +868,27 @@
       "pips": 0,
       "reason": "Lakukan entry secara bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di area pullback M5. Segera geser Stop Loss ke titi",
       "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 21:45",
+      "message_id": 935,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3725.5,
+      "entry2": 3722.5,
+      "sl": 3719.0,
+      "tp1": 3730.0,
+      "tp2": 3738.0,
+      "tp3": 3748.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Lakukan entry secara bertahap pada kedua layer untuk mendapatkan harga rata-rata terbaik di area pullback M5. Segera geser Stop Loss ke titi"
     }
   ],
   "meta": {
