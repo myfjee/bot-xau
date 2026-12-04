@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 21:00",
-      "message_id": 727,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3691.0,
-      "entry2": 3682.5,
-      "sl": 3674.0,
-      "tp1": 3696.0,
-      "tp2": 3706.0,
-      "tp3": 3720.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan pembagian lot masuk bertahap pada Layer 1 dan Layer 2 untuk mendapatkan rata-rata harga entry terbaik di dalam FVG M5. Segera geser ",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 21:05",
       "message_id": 729,
       "status": "CANCELLED",
@@ -868,7 +846,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 18:15",
       "message_id": 852,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3651.5,
@@ -883,7 +861,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Sell Limit bertahap pada kedua layer supply H1/M15 untuk mengamankan harga rata-rata terbaik saat Judas Swing berlangsung. Segera ges"
+      "reason": "Pasang Sell Limit bertahap pada kedua layer supply H1/M15 untuk mengamankan harga rata-rata terbaik saat Judas Swing berlangsung. Segera ges",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 18:20",
+      "message_id": 854,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3652.5,
+      "entry2": 3655.5,
+      "sl": 3659.5,
+      "tp1": 3647.5,
+      "tp2": 3638.0,
+      "tp3": 3630.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Gunakan Sell Limit atau eksekusi bertahap pada kedua layer POI H1 untuk mengamankan average harga terbaik saat Judas Swing berlangsung. Waji"
     }
   ],
   "meta": {
