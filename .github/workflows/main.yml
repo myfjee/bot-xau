@@ -3,42 +3,47 @@ name: XAUUSD SMC Bot 24/7
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0,30 * * * 1-5'
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: write
-
-concurrency:
-  group: xauusd-bot-run
-  cancel-in-progress: false
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Dependencies
-        run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests pandas mplfinance matplotlib pillow websocket-client
+          pip install --no-cache-dir git+https://github.com/rongardF/tvdatafeed.git
 
-      - name: Run XAUUSD VIP Bot
+      - name: Run XAUUSD Institutional AI Bot
         env:
-          OANDA_API_KEY: ${{ secrets.OANDA_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          TV_USERNAME: ${{ secrets.TV_USERNAME }}
+          TV_PASSWORD: ${{ secrets.TV_PASSWORD }}
         run: python bot_xau.py
 
-      - name: Commit History Memory
+      - name: Save Self-Learning Memory
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add history.json
-          git diff --staged --quiet || git commit -m "Update trading history memory"
-          git push
+          if [ -f history.json ]; then
+            git config user.name "XAU-SMC-Bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add history.json
+            git diff --staged --quiet || git commit -m "chore: update AI self-learning memory"
+            git push
+          fi
