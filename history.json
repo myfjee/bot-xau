@@ -873,7 +873,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 21:20",
       "message_id": 928,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3708.5,
@@ -888,7 +888,8 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M5 untuk memperoleh harga rata-rata terbaik saat terjadi pullback Sesi New York. "
+      "reason": "Pasang Buy Limit secara bertahap pada kedua layer zona FVG M5 untuk memperoleh harga rata-rata terbaik saat terjadi pullback Sesi New York. ",
+      "result_note": "Setup batal sebelum menjemput area limit"
     }
   ],
   "meta": {
