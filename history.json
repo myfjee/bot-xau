@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-02",
-      "time": "02 Dec 2026 20:45",
-      "message_id": 720,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3684.5,
-      "entry2": 3681.5,
-      "sl": 3676.0,
-      "tp1": 3689.5,
-      "tp2": 3695.0,
-      "tp3": 3704.2,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Lakukan entry bertahap pada kedua layer FVG M5 terdekat dan segera geser Stop Loss ke Breakeven tanpa ragu begitu TP1 tercapai (+50 pips). J",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-02",
       "time": "02 Dec 2026 20:50",
       "message_id": 722,
       "status": "CANCELLED",
@@ -867,7 +845,7 @@
       "date": "2026-12-04",
       "time": "04 Dec 2026 17:35",
       "message_id": 839,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "SELL",
       "grade": "GRADE A+",
       "entry1": 3647.5,
@@ -882,7 +860,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Pasang Sell Limit bertahap pada kedua layer supply untuk mendapatkan harga rata-rata terbaik saat Judas Swing berlangsung. Wajib segera meng"
+      "reason": "Pasang Sell Limit bertahap pada kedua layer supply untuk mendapatkan harga rata-rata terbaik saat Judas Swing berlangsung. Wajib segera meng",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "04 Dec 2026 17:40",
+      "message_id": 841,
+      "status": "PENDING",
+      "direction": "SELL",
+      "grade": "GRADE A+",
+      "entry1": 3644.5,
+      "entry2": 3647.0,
+      "sl": 3651.5,
+      "tp1": 3639.5,
+      "tp2": 3631.0,
+      "tp3": 3615.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang Sell Limit atau eksekusi bertahap pada kedua layer POI M15/M5 untuk mendapatkan harga rata-rata terbaik saat ekspansi London berlangs"
     }
   ],
   "meta": {
