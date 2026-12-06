@@ -3,7 +3,7 @@ name: XAUUSD SMC Bot 24/7
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5  * * * *'
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: write
@@ -24,7 +24,6 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install requests pandas mplfinance matplotlib pillow websocket-client
-          pip install --no-cache-dir git+https://github.com/rongardF/tvdatafeed.git
 
       - name: Run XAUUSD Institutional AI Bot
         env:
@@ -34,8 +33,6 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          TV_USERNAME: ${{ secrets.TV_USERNAME }}
-          TV_PASSWORD: ${{ secrets.TV_PASSWORD }}
         run: python bot_xau.py
 
       - name: Save Self-Learning Memory
