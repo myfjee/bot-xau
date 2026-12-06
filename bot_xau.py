@@ -10,6 +10,8 @@ import websocket
 import pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 try:
     import matplotlib
@@ -52,6 +54,26 @@ GEMINI_MODELS = [
     "gemini-3.8-flash-lite",
     "gemini-3.5-flash",
 ]
+
+
+def build_http_session() -> requests.Session:
+    session = requests.Session()
+    retry_cfg = Retry(
+        total=4,
+        connect=4,
+        read=4,
+        backoff_factor=1.5,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET", "POST"],
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(max_retries=retry_cfg)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
+
+HTTP = build_http_session()
 
 
 # ================= KONEKSI LANGSUNG TRADINGVIEW WEBSOCKET =================
@@ -319,7 +341,7 @@ def generate_smc_chart(dfs: dict[str, pd.DataFrame], wib_now: str, current_price
         return None
 
 
-# ================= TELEGRAM MESSENGER & REPLY ENGINE =================
+# ================= TELEGRAM MESSENGER & REPLY ENGINE (WITH RETRY) =================
 def send_telegram_msg(text: str, reply_to_id: int | None = None, silent: bool = False) -> int | None:
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         raise RuntimeError("Secret Telegram kosong! Periksa TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID.")
@@ -338,12 +360,26 @@ def send_telegram_msg(text: str, reply_to_id: int | None = None, silent: bool = 
             payload["reply_to_message_id"] = reply_to_id
             payload["allow_sending_without_reply"] = True
 
-        resp = requests.post(url, json=payload, timeout=15)
-        if not resp.ok:
-            raise RuntimeError(f"Telegram API error ({resp.status_code}): {resp.text}")
-        res_json = resp.json()
-        if first_msg_id is None:
-            first_msg_id = res_json.get("result", {}).get("message_id")
+        sent_ok = False
+        last_err = None
+        for attempt in range(4):
+            try:
+                resp = HTTP.post(url, json=payload, timeout=20)
+                if resp.ok:
+                    res_json = resp.json()
+                    if first_msg_id is None:
+                        first_msg_id = res_json.get("result", {}).get("message_id")
+                    sent_ok = True
+                    break
+                last_err = f"HTTP {resp.status_code}: {resp.text}"
+            except Exception as e:
+                last_err = e
+            time.sleep(2 * (attempt + 1))
+
+        if not sent_ok:
+            print(f"Peringatan gagal kirim Telegram setelah 4x percobaan: {last_err}")
+        time.sleep(0.5)
+
     return first_msg_id
 
 
@@ -351,20 +387,26 @@ def send_telegram_photo(chart_path: str | None, caption: str, silent: bool = Fal
     if not chart_path or not os.path.exists(chart_path):
         return
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto"
-    try:
-        with open(chart_path, "rb") as photo_file:
-            requests.post(
-                url,
-                data={
-                    "chat_id": TELEGRAM_CHAT_ID,
-                    "caption": caption[:1000],
-                    "disable_notification": str(silent).lower(),
-                },
-                files={"photo": photo_file},
-                timeout=25,
-            )
-    except Exception as e:
-        print(f"Gagal kirim foto chart: {e}")
+    for attempt in range(4):
+        try:
+            with open(chart_path, "rb") as photo_file:
+                resp = HTTP.post(
+                    url,
+                    data={
+                        "chat_id": TELEGRAM_CHAT_ID,
+                        "caption": caption[:1000],
+                        "disable_notification": str(silent).lower(),
+                    },
+                    files={"photo": photo_file},
+                    timeout=30,
+                )
+                if resp.ok:
+                    time.sleep(0.5)
+                    return
+                print(f"Gagal kirim foto (attempt {attempt + 1}): {resp.status_code}")
+        except Exception as e:
+            print(f"Error koneksi foto (attempt {attempt + 1}): {e}")
+        time.sleep(2 * (attempt + 1))
 
 
 # ================= VIP SIGNAL MANAGER & SELF-LEARNING MEMORY =================
@@ -787,7 +829,7 @@ def get_market_data(tv: TradingViewClient):
 def discover_flash_models() -> list[str]:
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
-        res = requests.get(url, timeout=15).json()
+        res = HTTP.get(url, timeout=15).json()
         models = []
         for m in res.get("models", []):
             name = m.get("name", "").replace("models/", "")
@@ -891,7 +933,7 @@ Gunakan format output persis seperti kerangka ini:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
             for _ in range(2):
                 try:
-                    resp = requests.post(url, json=payload, timeout=55)
+                    resp = HTTP.post(url, json=payload, timeout=55)
                     res = resp.json()
                     if "candidates" in res and res["candidates"]:
                         res_parts = res["candidates"][0].get("content", {}).get("parts", [])
