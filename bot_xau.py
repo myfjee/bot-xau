@@ -59,10 +59,10 @@ GEMINI_MODELS = [
 def build_http_session() -> requests.Session:
     session = requests.Session()
     retry_cfg = Retry(
-        total=4,
-        connect=4,
-        read=4,
-        backoff_factor=1.5,
+        total=3,
+        connect=3,
+        read=3,
+        backoff_factor=1.0,
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET", "POST"],
         raise_on_status=False,
@@ -99,9 +99,17 @@ class TradingViewClient:
         try:
             ws = websocket.create_connection(
                 self.WS_URL,
-                header={"Origin": "https://data.tradingview.com"},
-                timeout=15,
+                header=[
+                    "Origin: https://www.tradingview.com",
+                    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                ],
+                timeout=7,
             )
+            try:
+                ws.recv()
+            except Exception:
+                pass
+
             chart_session = self._gen_session("cs")
             quote_session = self._gen_session("qs")
             full_symbol = f"{exchange}:{symbol}"
@@ -110,32 +118,21 @@ class TradingViewClient:
                 self._construct_msg("set_auth_token", ["unauthorized_user_token"]),
                 self._construct_msg("chart_create_session", [chart_session, ""]),
                 self._construct_msg("quote_create_session", [quote_session]),
-                self._construct_msg(
-                    "quote_set_fields",
-                    [
-                        quote_session,
-                        "ch", "chp", "current_session", "description",
-                        "local_description", "language", "exchange", "fractional",
-                        "is_tradable", "lp", "lp_time", "minmov", "minmove2",
-                        "original_name", "pricescale", "pro_name", "short_name",
-                        "type", "update_mode", "volume", "currency_code", "rchp", "rtc",
-                    ],
-                ),
+                self._construct_msg("quote_set_fields", [quote_session, "lp", "ch", "chp", "description"]),
                 self._construct_msg("quote_add_symbols", [quote_session, full_symbol, {"flags": ["force_permission"]}]),
-                self._construct_msg("quote_fast_symbols", [quote_session, full_symbol]),
                 self._construct_msg(
                     "resolve_symbol",
-                    [chart_session, "symbol_1", f'={{"symbol":"{full_symbol}","adjustment":"splits","session":"regular"}}'],
+                    [chart_session, "symbol_1", f'={{"symbol":"{full_symbol}","adjustment":"splits"}}'],
                 ),
                 self._construct_msg("create_series", [chart_session, "s1", "s1", "symbol_1", resolution, n_bars]),
-                self._construct_msg("switch_timezone", [chart_session, "exchange"]),
             ]
 
             for msg in messages:
                 ws.send(msg)
 
             bars_dict = {}
-            for _ in range(45):
+            start_ts = time.time()
+            while time.time() - start_ts < 8:
                 raw = ws.recv()
                 if not raw:
                     continue
@@ -152,6 +149,9 @@ class TradingViewClient:
                         continue
 
                     m_type = pkt.get("m")
+                    if m_type in ("symbol_error", "critical_error"):
+                        print(f"TV Error {full_symbol}: {pkt}")
+                        return None
                     if m_type in ("timescale_update", "du"):
                         p_list = pkt.get("p", [])
                         if len(p_list) >= 2 and isinstance(p_list[1], dict):
@@ -217,11 +217,10 @@ def fetch_tv_hist(
     limit: int,
 ) -> tuple[pd.DataFrame | None, str]:
     for ex in exchanges:
-        for _ in range(2):
-            df = tv.get_hist(symbol=symbol, exchange=ex, resolution=resolution, n_bars=limit)
-            if df is not None and not df.empty:
-                return df, f"TradingView ({ex}:{symbol})"
-            time.sleep(0.6)
+        df = tv.get_hist(symbol=symbol, exchange=ex, resolution=resolution, n_bars=limit)
+        if df is not None and not df.empty:
+            return df, f"TradingView ({ex}:{symbol})"
+        time.sleep(0.3)
     return None, "TradingView (Unavailable)"
 
 
@@ -364,7 +363,7 @@ def send_telegram_msg(text: str, reply_to_id: int | None = None, silent: bool = 
         last_err = None
         for attempt in range(4):
             try:
-                resp = HTTP.post(url, json=payload, timeout=20)
+                resp = HTTP.post(url, json=payload, timeout=15)
                 if resp.ok:
                     res_json = resp.json()
                     if first_msg_id is None:
@@ -374,11 +373,11 @@ def send_telegram_msg(text: str, reply_to_id: int | None = None, silent: bool = 
                 last_err = f"HTTP {resp.status_code}: {resp.text}"
             except Exception as e:
                 last_err = e
-            time.sleep(2 * (attempt + 1))
+            time.sleep(1.5 * (attempt + 1))
 
         if not sent_ok:
             print(f"Peringatan gagal kirim Telegram setelah 4x percobaan: {last_err}")
-        time.sleep(0.5)
+        time.sleep(0.4)
 
     return first_msg_id
 
@@ -398,15 +397,15 @@ def send_telegram_photo(chart_path: str | None, caption: str, silent: bool = Fal
                         "disable_notification": str(silent).lower(),
                     },
                     files={"photo": photo_file},
-                    timeout=30,
+                    timeout=20,
                 )
                 if resp.ok:
-                    time.sleep(0.5)
+                    time.sleep(0.4)
                     return
                 print(f"Gagal kirim foto (attempt {attempt + 1}): {resp.status_code}")
         except Exception as e:
             print(f"Error koneksi foto (attempt {attempt + 1}): {e}")
-        time.sleep(2 * (attempt + 1))
+        time.sleep(1.5 * (attempt + 1))
 
 
 # ================= VIP SIGNAL MANAGER & SELF-LEARNING MEMORY =================
@@ -815,7 +814,7 @@ def get_market_data(tv: TradingViewClient):
             + "\n"
         )
         market_summary.append(block)
-        time.sleep(0.5)
+        time.sleep(0.2)
 
     if current_price is None and dfs:
         last_df = list(dfs.values())[-1]
@@ -933,7 +932,7 @@ Gunakan format output persis seperti kerangka ini:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
             for _ in range(2):
                 try:
-                    resp = HTTP.post(url, json=payload, timeout=55)
+                    resp = HTTP.post(url, json=payload, timeout=35)
                     res = resp.json()
                     if "candidates" in res and res["candidates"]:
                         res_parts = res["candidates"][0].get("content", {}).get("parts", [])
@@ -943,7 +942,7 @@ Gunakan format output persis seperti kerangka ini:
                     last_error = f"[{model}] {err_info.get('code', resp.status_code)}: {err_info.get('message', str(res)[:200])}"
                 except Exception as e:
                     last_error = f"[{model}] {e}"
-                time.sleep(2)
+                time.sleep(1.5)
         return None
 
     result = try_models(GEMINI_MODELS)
