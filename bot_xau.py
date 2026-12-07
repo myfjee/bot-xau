@@ -3,15 +3,13 @@ import re
 import json
 import time
 import base64
-import random
-import string
 import requests
-import websocket
 import pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+from tvDatafeed import TvDatafeed, Interval
 
 try:
     import matplotlib
@@ -40,14 +38,15 @@ HISTORY_FILE = "history.json"
 CHART_FILE = "xau_chart.png"
 
 TIMEFRAMES = [
-    {"label": "D1", "tv_res": "1D", "limit": 30},
-    {"label": "H4", "tv_res": "240", "limit": 35},
-    {"label": "H1", "tv_res": "60", "limit": 45},
-    {"label": "M15", "tv_res": "15", "limit": 45},
-    {"label": "M5", "tv_res": "5", "limit": 45},
+    {"label": "D1", "interval": Interval.in_daily, "limit": 30},
+    {"label": "H4", "interval": Interval.in_4_hour, "limit": 35},
+    {"label": "H1", "interval": Interval.in_1_hour, "limit": 45},
+    {"label": "M15", "interval": Interval.in_15_minute, "limit": 45},
+    {"label": "M5", "interval": Interval.in_5_minute, "limit": 45},
 ]
 
-XAU_EXCHANGES = ["OANDA", "FOREXCOM", "CAPITALCOM"]
+# Prioritas utama FOREX.COM (FOREXCOM:XAUUSD)
+XAU_EXCHANGES = ["FOREXCOM", "OANDA", "CAPITALCOM"]
 
 GEMINI_MODELS = [
     "gemini-3.8-flash",
@@ -59,10 +58,10 @@ GEMINI_MODELS = [
 def build_http_session() -> requests.Session:
     session = requests.Session()
     retry_cfg = Retry(
-        total=3,
-        connect=3,
-        read=3,
-        backoff_factor=1.0,
+        total=4,
+        connect=4,
+        read=4,
+        backoff_factor=1.2,
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET", "POST"],
         raise_on_status=False,
@@ -74,124 +73,6 @@ def build_http_session() -> requests.Session:
 
 
 HTTP = build_http_session()
-
-
-# ================= KONEKSI LANGSUNG TRADINGVIEW WEBSOCKET =================
-class TradingViewClient:
-    WS_URL = "wss://data.tradingview.com/socket.io/websocket"
-
-    @staticmethod
-    def _prepend_header(st: str) -> str:
-        return f"~m~{len(st)}~m~{st}"
-
-    @classmethod
-    def _construct_msg(cls, func: str, params: list) -> str:
-        payload = json.dumps({"m": func, "p": params}, separators=(",", ":"))
-        return cls._prepend_header(payload)
-
-    @staticmethod
-    def _gen_session(prefix: str) -> str:
-        chars = "".join(random.choices(string.ascii_lowercase, k=12))
-        return f"{prefix}_{chars}"
-
-    def get_hist(self, symbol: str, exchange: str, resolution: str, n_bars: int = 45) -> pd.DataFrame | None:
-        ws = None
-        try:
-            ws = websocket.create_connection(
-                self.WS_URL,
-                header=[
-                    "Origin: https://www.tradingview.com",
-                    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                ],
-                timeout=7,
-            )
-            try:
-                ws.recv()
-            except Exception:
-                pass
-
-            chart_session = self._gen_session("cs")
-            quote_session = self._gen_session("qs")
-            full_symbol = f"{exchange}:{symbol}"
-
-            messages = [
-                self._construct_msg("set_auth_token", ["unauthorized_user_token"]),
-                self._construct_msg("chart_create_session", [chart_session, ""]),
-                self._construct_msg("quote_create_session", [quote_session]),
-                self._construct_msg("quote_set_fields", [quote_session, "lp", "ch", "chp", "description"]),
-                self._construct_msg("quote_add_symbols", [quote_session, full_symbol, {"flags": ["force_permission"]}]),
-                self._construct_msg(
-                    "resolve_symbol",
-                    [chart_session, "symbol_1", f'={{"symbol":"{full_symbol}","adjustment":"splits"}}'],
-                ),
-                self._construct_msg("create_series", [chart_session, "s1", "s1", "symbol_1", resolution, n_bars]),
-            ]
-
-            for msg in messages:
-                ws.send(msg)
-
-            bars_dict = {}
-            start_ts = time.time()
-            while time.time() - start_ts < 8:
-                raw = ws.recv()
-                if not raw:
-                    continue
-                parts = re.split(r"~m~\d+~m~", raw)
-                for part in parts:
-                    if not part:
-                        continue
-                    if part.startswith("~h~"):
-                        ws.send(self._prepend_header(part))
-                        continue
-                    try:
-                        pkt = json.loads(part)
-                    except Exception:
-                        continue
-
-                    m_type = pkt.get("m")
-                    if m_type in ("symbol_error", "critical_error"):
-                        print(f"TV Error {full_symbol}: {pkt}")
-                        return None
-                    if m_type in ("timescale_update", "du"):
-                        p_list = pkt.get("p", [])
-                        if len(p_list) >= 2 and isinstance(p_list[1], dict):
-                            for series_data in p_list[1].values():
-                                if isinstance(series_data, dict) and "s" in series_data:
-                                    for item in series_data["s"]:
-                                        v = item.get("v", [])
-                                        if len(v) >= 5:
-                                            ts = int(v[0])
-                                            bars_dict[ts] = {
-                                                "ts": ts,
-                                                "Open": float(v[1]),
-                                                "High": float(v[2]),
-                                                "Low": float(v[3]),
-                                                "Close": float(v[4]),
-                                            }
-                    elif m_type == "series_completed":
-                        if bars_dict:
-                            break
-                if "series_completed" in raw and bars_dict:
-                    break
-
-            if not bars_dict:
-                return None
-
-            rows = [bars_dict[k] for k in sorted(bars_dict.keys())]
-            df = pd.DataFrame(rows).tail(n_bars).reset_index(drop=True)
-            df["time"] = df["ts"].apply(
-                lambda t: datetime.fromtimestamp(t, tz=ZoneInfo("Asia/Jakarta")).strftime("%Y-%m-%d %H:%M")
-            )
-            return df[["time", "Open", "High", "Low", "Close"]]
-        except Exception as e:
-            print(f"Gagal ambil {exchange}:{symbol} ({resolution}): {e}")
-            return None
-        finally:
-            if ws:
-                try:
-                    ws.close()
-                except Exception:
-                    pass
 
 
 def calc_pips(price_a: float, price_b: float) -> int:
@@ -208,24 +89,44 @@ def calc_lot_size(avg_entry: float, sl: float) -> tuple[float, float]:
     return total_lot, layer_lot
 
 
-# ================= DATA MARKET & INDIKATOR SMC =================
+# ================= DATA MARKET VIA TVDATAFEED (FOREXCOM:XAUUSD) =================
 def fetch_tv_hist(
-    tv: TradingViewClient,
+    tv: TvDatafeed,
     symbol: str,
     exchanges: list[str],
-    resolution: str,
+    interval: Interval,
     limit: int,
 ) -> tuple[pd.DataFrame | None, str]:
     for ex in exchanges:
-        df = tv.get_hist(symbol=symbol, exchange=ex, resolution=resolution, n_bars=limit)
-        if df is not None and not df.empty:
-            return df, f"TradingView ({ex}:{symbol})"
-        time.sleep(0.3)
+        attempts = 3 if ex == "FOREXCOM" else 1
+        for _ in range(attempts):
+            try:
+                df = tv.get_hist(symbol=symbol, exchange=ex, interval=interval, n_bars=limit)
+                if df is not None and not df.empty:
+                    df = df.rename(
+                        columns={
+                            "open": "Open",
+                            "high": "High",
+                            "low": "Low",
+                            "close": "Close",
+                            "volume": "Volume",
+                        }
+                    )
+                    idx = pd.to_datetime(df.index)
+                    if idx.tz is None:
+                        idx = idx.tz_localize("UTC")
+                    idx_wib = idx.tz_convert("Asia/Jakarta")
+                    df = df.reset_index(drop=True)
+                    df["time"] = idx_wib.strftime("%Y-%m-%d %H:%M")
+                    return df[["time", "Open", "High", "Low", "Close"]], f"TradingView ({ex}:{symbol})"
+            except Exception as e:
+                print(f"Gagal ambil {ex}:{symbol}: {e}")
+            time.sleep(0.8)
     return None, "TradingView (Unavailable)"
 
 
-def get_dxy_context(tv: TradingViewClient) -> str:
-    df_dxy, _ = fetch_tv_hist(tv, "DXY", ["TVC", "CAPITALCOM"], "60", 10)
+def get_dxy_context(tv: TvDatafeed) -> str:
+    df_dxy, _ = fetch_tv_hist(tv, "DXY", ["TVC", "CAPITALCOM"], Interval.in_1_hour, 10)
     if df_dxy is None or df_dxy.empty:
         return "DXY: Data tidak tersedia"
     last_close = float(df_dxy["Close"].iloc[-1])
@@ -436,14 +337,34 @@ def save_state(state: dict):
         print(f"Gagal simpan state: {e}")
 
 
+def build_memory_summary(signals: list[dict]) -> str:
+    closed = [h for h in signals if h.get("status") in ("WIN", "LOSS")]
+    wins = sum(1 for h in closed if h.get("status") == "WIN")
+    losses = sum(1 for h in closed if h.get("status") == "LOSS")
+    total_pips = sum(int(h.get("pips", 0)) for h in closed)
+    win_rate = f"{(wins / len(closed) * 100):.0f}%" if closed else "N/A"
+
+    recent_lessons = []
+    for h in signals[-5:]:
+        recent_lessons.append(
+            f"- [{h.get('time')}] {h.get('direction')} @ {h.get('entry1')} -> {h.get('status')} ({h.get('result_note', 'Berjalan')}) | {h.get('reason', '-')}"
+        )
+
+    return (
+        f"Rekam Jejak VIP: {wins}W / {losses}L (WR: {win_rate} | Net: {total_pips:+d} Pips)\n"
+        + ("\n".join(recent_lessons) if recent_lessons else "Belum ada riwayat sinyal.")
+    )
+
+
 def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_price: float, wib_now: str) -> str:
     signals = state["signals"]
-    if df_m5 is not None and not df_m5.empty:
-        recent_high = float(df_m5.tail(6)["High"].max())
-        recent_low = float(df_m5.tail(6)["Low"].min())
-    else:
-        recent_high = current_price
-        recent_low = current_price
+
+    # Pengaman anti-cancel palsu kalau data market gagal ditarik
+    if current_price <= 100 or df_m5 is None or df_m5.empty:
+        return build_memory_summary(signals)
+
+    recent_high = max(float(df_m5.tail(6)["High"].max()), current_price)
+    recent_low = min(float(df_m5.tail(6)["Low"].min()), current_price)
 
     for sig in signals:
         status = sig.get("status")
@@ -653,22 +574,7 @@ def manage_live_vip_signals(state: dict, df_m5: pd.DataFrame | None, current_pri
                         reply_to_id=msg_id,
                     )
 
-    closed = [h for h in signals if h.get("status") in ("WIN", "LOSS")]
-    wins = sum(1 for h in closed if h.get("status") == "WIN")
-    losses = sum(1 for h in closed if h.get("status") == "LOSS")
-    total_pips = sum(int(h.get("pips", 0)) for h in closed)
-    win_rate = f"{(wins / len(closed) * 100):.0f}%" if closed else "N/A"
-
-    recent_lessons = []
-    for h in signals[-5:]:
-        recent_lessons.append(
-            f"- [{h.get('time')}] {h.get('direction')} @ {h.get('entry1')} -> {h.get('status')} ({h.get('result_note', 'Berjalan')}) | {h.get('reason', '-')}"
-        )
-
-    return (
-        f"Rekam Jejak VIP: {wins}W / {losses}L (WR: {win_rate} | Net: {total_pips:+d} Pips)\n"
-        + ("\n".join(recent_lessons) if recent_lessons else "Belum ada riwayat sinyal.")
-    )
+    return build_memory_summary(signals)
 
 
 def check_guardrails(state: dict, now_dt: datetime) -> tuple[bool, str]:
@@ -702,7 +608,7 @@ def check_guardrails(state: dict, now_dt: datetime) -> tuple[bool, str]:
 
 
 def check_prealert_proximity(state: dict, dfs: dict[str, pd.DataFrame], current_price: float, wib_now: str):
-    if current_price <= 0:
+    if current_price <= 100:
         return
     meta = state["meta"]
     last_pa_time = meta.get("last_prealert_ts", 0)
@@ -733,6 +639,8 @@ def check_prealert_proximity(state: dict, dfs: dict[str, pd.DataFrame], current_
 
 
 def maybe_send_daily_vip_briefings(state: dict, now_dt: datetime, wib_now: str, spot_price: float, dxy_status: str):
+    if spot_price <= 100:
+        return
     meta = state["meta"]
     today_str = now_dt.strftime("%Y-%m-%d")
 
@@ -778,14 +686,14 @@ def maybe_send_daily_vip_briefings(state: dict, now_dt: datetime, wib_now: str, 
         )
 
 
-def get_market_data(tv: TradingViewClient):
+def get_market_data(tv: TvDatafeed):
     market_summary = []
     dfs = {}
     current_price = None
-    data_source = "TradingView (WebSocket)"
+    data_source = "TradingView (FOREXCOM:XAUUSD)"
 
     for tf in TIMEFRAMES:
-        df, src = fetch_tv_hist(tv, "XAUUSD", XAU_EXCHANGES, tf["tv_res"], tf["limit"])
+        df, src = fetch_tv_hist(tv, "XAUUSD", XAU_EXCHANGES, tf["interval"], tf["limit"])
         if df is None or df.empty:
             market_summary.append(f"=== TIMEFRAME {tf['label']} ===\nData tidak tersedia.\n")
             continue
@@ -814,7 +722,7 @@ def get_market_data(tv: TradingViewClient):
             + "\n"
         )
         market_summary.append(block)
-        time.sleep(0.2)
+        time.sleep(0.4)
 
     if current_price is None and dfs:
         last_df = list(dfs.values())[-1]
@@ -869,7 +777,7 @@ Makro: {dxy_info} | Sesi: {session_info}
 MEMORI & WIN RATE VIP:
 {memory_summary}
 
-DATA OHLC & FVG 5 TIMEFRAME (D1, H4, H1, M15, M5) DARI TRADINGVIEW:
+DATA OHLC & FVG 5 TIMEFRAME (D1, H4, H1, M15, M5) DARI TRADINGVIEW (FOREXCOM:XAUUSD):
 {market_text}
 
 ATURAN FORMAT VIP:
@@ -897,9 +805,9 @@ Gunakan format output persis seperti kerangka ini:
 3️⃣ KEPUTUSAN EKSEKUSI VIP:
 📌 Status Sinyal: [BUY / SELL / WAIT]
 🏅 Setup Grade: [GRADE A+ / GRADE B / NO SETUP]
-🎯 Entry Layer 1: [Angka harga spesifik, misal 3652.50]
-🎯 Entry Layer 2: [Angka harga spesifik, misal 3650.00]
-🛑 Stop Loss (SL): [Angka harga spesifik, misal 3646.00]
+🎯 Entry Layer 1: [Angka harga spesifik, misal 3765.50]
+🎯 Entry Layer 2: [Angka harga spesifik, misal 3763.00]
+🛑 Stop Loss (SL): [Angka harga spesifik, misal 3759.00]
 ✅ TP1 (Set BEP): [Angka harga spesifik]
 ✅ TP2 (Target Utama): [Angka harga spesifik]
 ✅ TP3 (Runner): [Angka harga spesifik]
@@ -1011,9 +919,13 @@ if __name__ == "__main__":
     wib_time = now_dt.strftime("%d %b %Y %H:%M")
     today_date = now_dt.strftime("%Y-%m-%d")
 
-    tv_client = TradingViewClient()
-    market_data_text, dfs_map, spot_price, source_used = get_market_data(tv_client)
-    dxy_status = get_dxy_context(tv_client)
+    tv = TvDatafeed()
+    market_data_text, dfs_map, spot_price, source_used = get_market_data(tv)
+    if spot_price <= 100 or not dfs_map:
+        print("Data FOREXCOM:XAUUSD sementara kosong dari server TradingView. Skip siklus ini.")
+        raise SystemExit(0)
+
+    dxy_status = get_dxy_context(tv)
     session_status = get_session_context(now_dt)
 
     # 1. Load state & kelola sinyal VIP aktif
