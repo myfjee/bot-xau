@@ -2,28 +2,6 @@
   "signals": [
     {
       "date": "2026-12-04",
-      "time": "04 Dec 2026 21:05",
-      "message_id": 920,
-      "status": "CANCELLED",
-      "direction": "BUY",
-      "grade": "GRADE A+",
-      "entry1": 3711.5,
-      "entry2": 3708.5,
-      "sl": 3702.0,
-      "tp1": 3717.5,
-      "tp2": 3726.0,
-      "tp3": 3740.0,
-      "entry1_filled": false,
-      "entry2_filled": false,
-      "tp1_hit": false,
-      "tp2_hit": false,
-      "tp3_hit": false,
-      "pips": 0,
-      "reason": "Pasang Buy Limit bertahap pada kedua layer untuk menangkap rata-rata harga terbaik saat pullback Sesi New York. Segera pindahkan Stop Loss k",
-      "result_note": "Setup batal sebelum menjemput area limit"
-    },
-    {
-      "date": "2026-12-04",
       "time": "04 Dec 2026 21:10",
       "message_id": 923,
       "status": "CANCELLED",
@@ -865,7 +843,7 @@
       "date": "2026-12-07",
       "time": "07 Dec 2026 01:07",
       "message_id": 1027,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "direction": "BUY",
       "grade": "GRADE A+",
       "entry1": 3789.0,
@@ -880,7 +858,29 @@
       "tp2_hit": false,
       "tp3_hit": false,
       "pips": 0,
-      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5/M15 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke"
+      "reason": "Lakukan entry secara bertahap pada kedua layer FVG M5/M15 untuk mendapatkan harga rata-rata terbaik saat pullback. Segera geser Stop Loss ke",
+      "result_note": "Setup batal sebelum menjemput area limit"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "07 Dec 2026 07:14",
+      "message_id": 1029,
+      "status": "PENDING",
+      "direction": "BUY",
+      "grade": "GRADE A+",
+      "entry1": 3815.0,
+      "entry2": 3812.5,
+      "sl": 3806.5,
+      "tp1": 3819.5,
+      "tp2": 3826.0,
+      "tp3": 3838.0,
+      "entry1_filled": false,
+      "entry2_filled": false,
+      "tp1_hit": false,
+      "tp2_hit": false,
+      "tp3_hit": false,
+      "pips": 0,
+      "reason": "Pasang limit order bertahap pada kedua layer untuk memaksimalkan average entry saat pullback minor M5 berlangsung. Wajib geser SL ke Break E"
     }
   ],
   "meta": {
