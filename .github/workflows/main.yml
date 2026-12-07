@@ -22,8 +22,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
+          pip install --upgrade pip setuptools wheel
           pip install requests pandas mplfinance matplotlib pillow websocket-client
+          pip install --no-cache-dir git+https://github.com/StreamAlpha/tvdatafeed.git || pip install --no-cache-dir tvdatafeed
 
       - name: Run XAUUSD Institutional AI Bot
         env:
